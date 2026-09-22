@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct AIDetectorApp: App {
+struct SinFiltroApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()
