@@ -173,23 +173,25 @@ struct GalleryCellView: View {
     let scan: ScanRecord
 
     var body: some View {
-        ZStack(alignment: .topTrailing) {
-            if let image = model.photo(for: scan) {
-                Image(uiImage: image)
-                    .resizable()
-                    .scaledToFill()
-                    .allowsHitTesting(false)
-            } else {
-                Rectangle()
-                    .fill(Color(.systemGray5))
+        Color.clear
+            .aspectRatio(3 / 4, contentMode: .fit)
+            .overlay {
+                if let image = model.photo(for: scan) {
+                    Image(uiImage: image)
+                        .resizable()
+                        .scaledToFill()
+                } else {
+                    Color(.systemGray5)
+                }
             }
-            VerdictBadge(verdict: scan.report?.verdict)
-                .padding(6)
-        }
-        .aspectRatio(3 / 4, contentMode: .fit)
-        .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-        .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text(VerdictCopy.headline(for: scan.report?.verdict)))
+            .clipped()
+            .overlay(alignment: .topTrailing) {
+                VerdictBadge(verdict: scan.report?.verdict)
+                    .padding(6)
+            }
+            .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+            .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(Text(VerdictCopy.headline(for: scan.report?.verdict)))
     }
 }

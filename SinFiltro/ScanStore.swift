@@ -35,9 +35,10 @@ struct ScanStore {
 
     private func loadRecord(from folder: URL) -> ScanRecord? {
         let reportURL = folder.appendingPathComponent("report.json")
-        guard let data = try? Data(contentsOf: reportURL),
-              let record = try? JSONDecoder().decode(ScanRecord.self, from: data)
-        else { return nil }
+        guard let data = try? Data(contentsOf: reportURL) else { return nil }
+        let decoder = JSONDecoder()
+        decoder.dateDecodingStrategy = .iso8601
+        guard let record = try? decoder.decode(ScanRecord.self, from: data) else { return nil }
         return record
     }
 
