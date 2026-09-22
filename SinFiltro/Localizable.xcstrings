@@ -1446,13 +1446,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The image looks unusually smooth for a camera photo."
+            "value": "The photo looks unusually smooth."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "La imagen se ve inusualmente lisa para una foto de cámara."
+            "value": "La foto se ve inusualmente lisa."
           }
         }
       }
@@ -1462,13 +1462,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Its texture is strikingly even across regions."
+            "value": "Its texture is strikingly even across the photo."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Su textura es llamativamente uniforme en toda la imagen."
+            "value": "Su textura es llamativamente uniforme en toda la foto."
           }
         }
       }
