@@ -6,8 +6,10 @@ import Testing
 /// compiles in this project and reads Content Credentials from a real
 /// signed image, fully offline, while a plain image yields no credentials.
 struct C2PASpikeTests {
+    private final class BundleToken {}
+
     private static func testResource(_ name: String, _ ext: String) throws -> URL {
-        try #require(Bundle(for: Self.self).url(forResource: name, withExtension: ext))
+        try #require(Bundle(for: BundleToken.self).url(forResource: name, withExtension: ext))
     }
 
     @Test
