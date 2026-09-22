@@ -104,7 +104,7 @@ struct ScanHomeView: View {
             }
             .padding(.horizontal, 16)
             .padding(.top, 8)
-            .padding(.bottom, 120)
+            .padding(.bottom, 150)
         }
         .safeAreaInset(edge: .bottom) { captureButtons }
     }

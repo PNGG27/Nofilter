@@ -250,12 +250,13 @@ private struct VisualRow: View {
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 } label: {
-                    HStack(spacing: 8) {
+                    HStack(alignment: .top, spacing: 8) {
                         Image(systemName: "sparkles")
                             .foregroundStyle(.secondary)
                         Text(VerdictCopy.visualSummary(for: visual))
                             .font(.body)
                             .foregroundStyle(.primary)
+                            .multilineTextAlignment(.leading)
                     }
                 }
                 .tint(Color(.label))
