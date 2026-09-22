@@ -16,18 +16,24 @@ struct CameraView: View {
     var body: some View {
         ZStack {
             Color.black.ignoresSafeArea()
-            switch authorization {
-            case .authorized:
-                CameraPreviewView { data in
-                    onCapture(data)
-                }
-                .ignoresSafeArea()
-                caption
-                controls
-            case .notDetermined:
-                Color.clear.onAppear { requestAccess() }
-            default:
+            if AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: .back) == nil {
+                // No camera hardware (e.g. Simulator): the library path
+                // stays fully functional, same as a denied permission.
                 accessDenied
+            } else {
+                switch authorization {
+                case .authorized:
+                    CameraPreviewView { data in
+                        onCapture(data)
+                    }
+                    .ignoresSafeArea()
+                    caption
+                    controls
+                case .notDetermined:
+                    Color.clear.onAppear { requestAccess() }
+                default:
+                    accessDenied
+                }
             }
         }
     }
