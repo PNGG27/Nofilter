@@ -177,19 +177,18 @@ struct GalleryCellView: View {
             if let image = model.photo(for: scan) {
                 Image(uiImage: image)
                     .resizable()
-                    .aspectRatio(contentMode: .fill)
-                    .frame(maxWidth: .infinity)
-                    .aspectRatio(3 / 4, contentMode: .fill)
-                    .clipped()
+                    .scaledToFill()
+                    .allowsHitTesting(false)
             } else {
                 Rectangle()
                     .fill(Color(.systemGray5))
-                    .aspectRatio(3 / 4, contentMode: .fill)
             }
             VerdictBadge(verdict: scan.report?.verdict)
                 .padding(6)
         }
+        .aspectRatio(3 / 4, contentMode: .fit)
         .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text(VerdictCopy.headline(for: scan.report?.verdict)))
     }

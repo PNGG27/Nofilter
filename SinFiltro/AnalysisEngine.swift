@@ -58,11 +58,14 @@ enum AnalysisEngine {
             return (.strongAISignals, .high)
         }
         // 4. Otherwise the visual estimate sets the band and the confidence.
+        // Bands require positive AI-leaning evidence: a photo with no
+        // indicators (or only natural-texture evidence) must read as
+        // "no AI signals found", never as a faint accusation.
         let verdict: Verdict
         switch visual.score {
-        case 0.66...:
+        case 0.72...:
             verdict = .strongAISignals
-        case 0.33..<0.66:
+        case 0.58..<0.72:
             verdict = .someAISignals
         default:
             verdict = .noAISignals

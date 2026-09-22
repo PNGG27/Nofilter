@@ -127,7 +127,7 @@ struct ReportView: View {
                 .foregroundStyle(.secondary)
             if verdict?.usesConfidenceMeter == true {
                 HStack(spacing: 8) {
-                    ConfidenceMeter(level: ConfidenceCopy.level(for: scan.report))
+                    ConfidenceMeter(level: ConfidenceCopy.level(for: scan.report), color: VerdictCopy.color(for: verdict))
                     Text("report.confidence.label")
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(VerdictCopy.color(for: verdict))

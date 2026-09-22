@@ -116,6 +116,7 @@ struct VerdictBadge: View {
 /// Three-segment wordless meter (§10.2): filled count = confidence level.
 struct ConfidenceMeter: View {
     let level: ConfidenceLevel
+    var color: Color = Palette.accent
 
     private var filled: Int {
         switch level {
@@ -129,7 +130,7 @@ struct ConfidenceMeter: View {
         HStack(spacing: 3) {
             ForEach(0..<3, id: \.self) { index in
                 RoundedRectangle(cornerRadius: 3)
-                    .fill(index < filled ? Palette.accent : Color(.systemFill))
+                    .fill(index < filled ? color : Color(.systemFill))
                     .frame(width: 28, height: 6)
             }
         }
