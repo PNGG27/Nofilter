@@ -8,6 +8,7 @@ struct SinFiltroApp: App {
         WindowGroup {
             ScanHomeView()
                 .environment(model)
+                .tint(Palette.accent)
         }
     }
 }

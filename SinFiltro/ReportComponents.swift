@@ -15,7 +15,7 @@ enum VerdictCopy {
 
     static func color(for verdict: Verdict?) -> Color {
         switch verdict {
-        case .provenanceFound: return Color.accentColor
+        case .provenanceFound: return Palette.accent
         case .strongAISignals: return Color.red
         case .someAISignals: return Color.orange
         case .noAISignals: return Color.secondary
@@ -129,7 +129,7 @@ struct ConfidenceMeter: View {
         HStack(spacing: 3) {
             ForEach(0..<3, id: \.self) { index in
                 RoundedRectangle(cornerRadius: 3)
-                    .fill(index < filled ? Color.accentColor : Color(.systemFill))
+                    .fill(index < filled ? Palette.accent : Color(.systemFill))
                     .frame(width: 28, height: 6)
             }
         }
@@ -146,7 +146,7 @@ struct ScanLineOverlay: View {
             ZStack(alignment: .top) {
                 Color.black.opacity(0.2)
                 RoundedRectangle(cornerRadius: 1)
-                    .fill(Color.accentColor)
+                    .fill(Palette.accent)
                     .frame(height: 2)
                     .frame(width: proxy.size.width)
                     .offset(y: proxy.size.height * progress)

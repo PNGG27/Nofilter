@@ -159,13 +159,16 @@ struct ReportView: View {
                 .padding(.horizontal, 20)
             VStack(spacing: 0) {
                 OriginRow(origin: scan.report?.origin, isAnalyzing: scan.report == nil)
+                    .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(12)
                 Divider().padding(.leading, 12)
                 VisualRow(visual: scan.report?.visual, isAnalyzing: scan.report == nil)
+                    .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(12)
                 if model.hasAPIKey {
                     Divider().padding(.leading, 12)
                     ExternalRow(external: scan.report?.external, onAsk: { showsConsentSheet = true })
+                        .frame(maxWidth: .infinity, alignment: .leading)
                         .padding(12)
                 }
             }
@@ -194,17 +197,14 @@ private struct OriginRow: View {
                 Text("report.signals.analyzing").foregroundStyle(.secondary)
             }
         } else if let origin {
-            switch origin.kind {
-            case .cameraCapture:
-                Label {
+            VStack(alignment: .leading, spacing: 4) {
+                Text("report.origin.rowName")
+                    .font(.subheadline.weight(.semibold))
+                switch origin.kind {
+                case .cameraCapture:
                     Text("report.origin.cameraCapture")
                         .font(.body)
-                } icon: {
-                    Image(systemName: "checkmark.seal")
-                        .foregroundStyle(.secondary)
-                }
-            case .contentCredentials:
-                VStack(alignment: .leading, spacing: 4) {
+                case .contentCredentials:
                     Text("report.origin.credentialsFound \(origin.toolName ?? "")")
                         .font(.body)
                     Text("report.origin.readOffline")
@@ -215,9 +215,7 @@ private struct OriginRow: View {
                             .font(.footnote)
                             .foregroundStyle(.secondary)
                     }
-                }
-            case .noCredentials:
-                VStack(alignment: .leading, spacing: 4) {
+                case .noCredentials:
                     Text("report.origin.noCredentials")
                         .font(.body)
                         .foregroundStyle(.secondary)
@@ -244,17 +242,23 @@ private struct VisualRow: View {
                 Text("report.signals.analyzing").foregroundStyle(.secondary)
             }
         } else if let visual {
-            DisclosureGroup(isExpanded: $showsDetail) {
-                Text(VerdictCopy.visualDetail(for: visual))
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-            } label: {
-                Label {
-                    Text(VerdictCopy.visualSummary(for: visual))
-                        .font(.body)
-                } icon: {
-                    Image(systemName: "sparkles").foregroundStyle(.secondary)
+            VStack(alignment: .leading, spacing: 4) {
+                Text("report.visual.rowName")
+                    .font(.subheadline.weight(.semibold))
+                DisclosureGroup(isExpanded: $showsDetail) {
+                    Text(VerdictCopy.visualDetail(for: visual))
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                } label: {
+                    HStack(spacing: 8) {
+                        Image(systemName: "sparkles")
+                            .foregroundStyle(.secondary)
+                        Text(VerdictCopy.visualSummary(for: visual))
+                            .font(.body)
+                            .foregroundStyle(.primary)
+                    }
                 }
+                .tint(Color(.label))
             }
         }
     }
@@ -267,12 +271,18 @@ private struct ExternalRow: View {
     var body: some View {
         switch external?.status {
         case .running:
-            HStack(spacing: 8) {
-                ProgressView()
-                Text("report.external.running").foregroundStyle(.secondary)
+            VStack(alignment: .leading, spacing: 4) {
+                Text("report.external.rowName")
+                    .font(.subheadline.weight(.semibold))
+                HStack(spacing: 8) {
+                    ProgressView()
+                    Text("report.external.running").foregroundStyle(.secondary)
+                }
             }
         case .completed:
             VStack(alignment: .leading, spacing: 4) {
+                Text("report.external.rowName")
+                    .font(.subheadline.weight(.semibold))
                 Text(external?.summary ?? "")
                     .font(.body)
                 if let word = external?.confidenceWord {
@@ -286,6 +296,8 @@ private struct ExternalRow: View {
             }
         case .failed:
             VStack(alignment: .leading, spacing: 8) {
+                Text("report.external.rowName")
+                    .font(.subheadline.weight(.semibold))
                 Text("report.external.error")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
@@ -301,16 +313,21 @@ private struct ExternalRow: View {
                 }
             }
         case nil:
-            Button(action: onAsk) {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("report.external.ask")
-                        .font(.body)
-                    Text("report.external.ask.subline")
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
+            VStack(alignment: .leading, spacing: 4) {
+                Text("report.external.rowName")
+                    .font(.subheadline.weight(.semibold))
+                Button(action: onAsk) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("report.external.ask")
+                            .font(.body)
+                            .foregroundStyle(.primary)
+                        Text("report.external.ask.subline")
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                    }
                 }
+                .buttonStyle(.plain)
             }
-            .buttonStyle(.plain)
         }
     }
 }

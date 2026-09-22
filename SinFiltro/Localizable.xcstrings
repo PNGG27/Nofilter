@@ -769,6 +769,22 @@
         }
       }
     },
+    "report.external.rowName": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "External second opinion"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Segunda opinión externa"
+          }
+        }
+      }
+    },
     "report.external.running": {
       "localizations": {
         "en": {
@@ -881,6 +897,22 @@
         }
       }
     },
+    "report.origin.rowName": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Origin (Content Credentials / EXIF)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Origen (Content Credentials / EXIF)"
+          }
+        }
+      }
+    },
     "report.share": {
       "localizations": {
         "en": {
@@ -941,6 +973,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Señales"
+          }
+        }
+      }
+    },
+    "report.visual.rowName": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visual analysis"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Análisis visual"
           }
         }
       }
