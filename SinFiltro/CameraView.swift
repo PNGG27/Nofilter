@@ -109,6 +109,19 @@ struct CameraView: View {
 
     private var accessDenied: some View {
         VStack(spacing: 12) {
+            HStack {
+                Button(action: onClose) {
+                    Image(systemName: "xmark")
+                        .font(.system(size: 18, weight: .semibold))
+                        .foregroundStyle(.white)
+                        .padding(10)
+                        .background(.black.opacity(0.45), in: Circle())
+                }
+                .accessibilityLabel(Text("camera.close"))
+                Spacer()
+            }
+            .padding(.horizontal, 16)
+            .padding(.top, 44)
             Spacer()
             Image(systemName: "video.slash.fill")
                 .font(.system(size: 64))
