@@ -1,123 +1,192 @@
 # Nofilter
 
-Nofilter is an iPhone app that tells you what a photo says about its own
-origin — and nothing more. It reads the evidence that travels *inside* the
-photo file and reports it honestly, in plain words.
+**¿Es IA o no? Lo que una foto cuenta sobre su propio origen.**
 
-## What it does
-
-- **Provenance reading (C2PA Content Credentials).** If the photo carries a
-  signed manifest (for example from a camera or tool that signs its output),
-  Nofilter shows the real origin as a citable verdict, like *“Made with …”*.
-  Provenance evidence is never downgraded and never shows a confidence meter.
-- **Metadata hints.** Software tags and comments embedded by editing tools are
-  surfaced as weak, honest hints.
-- **Visual analysis.** A set of calibrated statistics on texture, smoothness
-  and compression patterns. This is a first version: it can raise or lower
-  suspicion, but it is not a neural detector.
-- **External second opinion (optional, your key).** Paste
-  your own API key for OpenAI, Claude, Gemini, Grok, Mistral or OpenRouter, or
-  add any other service compatible with the OpenAI chat format. You can also
-  change the model. OpenAI adds its official Content Provenance check; the
-  others give a vision-model opinion, which is one more signal, not a verdict.
-- **Photos from anywhere on your phone.** Use the camera, your photo library,
-  or attach an image from the Files app (iCloud Drive, Downloads…).
-- **Gallery, history and sharing.** Every scan is kept on the device with its
-  verdict, and reports can be shared as images.
-- **Spanish and English**, with an in-app language picker (Automatic follows
-  your iPhone; a pick takes effect when the app restarts).
-
-## What it does not promise
-
-- **No detection is infallible.** Any verdict can be wrong in either
-  direction.
-- **“No AI signals found” never means “this is not AI”.** Absence of evidence
-  is not evidence of absence; an AI photo without provenance and without
-  detectable traces will honestly report that no signals were found.
-- **Confidence is given in words, not percentages.** The app will not pretend
-  to a precision it does not have.
-
-## Privacy
-
-Everything runs on your phone. There are no accounts, no analytics and no
-network connections of any kind. The single exception is the optional external
-second opinion, which uses **your own** API key, asks for your consent on every
-scan, and contacts only the provider named in that consent. Keys are stored in
-the iOS Keychain.
-
-Location metadata (GPS) in a photo is never read, never displayed, and never
-included in a shared report. The app declares a privacy manifest with no
-tracking, no collected data types, and only two required-reason APIs
-(file timestamps of its own scan folders, and standard local preferences for
-your language, model and custom-address choices).
-
-Note, not a bug: the in-app language picker does not govern the iOS camera
-permission dialog — that follows the phone's own per-app language setting.
-
-## Building and installing on your iPhone (free)
-
-1. Install [Xcode](https://apps.apple.com/app/xcode/id497799835) (15 or
-   later) on a Mac and sign in with your Apple ID in Xcode → Settings →
-   Accounts.
-2. Download this repository (`Code → Download ZIP`, or `git clone`) and open
-   `Nofilter.xcodeproj`.
-3. Connect your iPhone by cable and select it as the run destination.
-4. In the target’s *Signing & Capabilities*, tick *Automatically manage
-   signing* and choose your personal team.
-5. Press Run. The first build fetches the
-   [c2pa-swift](https://github.com/contentauth/c2pa-swift) package.
-6. If iOS says the developer is not trusted: Settings → General → VPN & Device
-   Management → trust your Apple ID.
-
-With a free Apple ID the app stops launching after about 7 days; pressing Run
-again in Xcode renews it for free.
-
-## Trademarks and affiliation
-
-Nofilter is an independent project and is not affiliated with, endorsed by,
-or connected to Apple, Google, OpenAI, or any other provider it can contact. C2PA and Content Credentials relate
-to the [Content Authenticity Initiative](https://contentauthenticity.org);
-SynthID is a Google technology, detected here only when an official external
-check reports it.
-
-## License
-
-[MIT](LICENSE) — Copyright (c) 2026 PNGG27.
-The [c2pa-swift](https://github.com/contentauth/c2pa-swift) dependency is
-Apache-2.0, Copyright the Content Authenticity Initiative contributors.
-The C2PA sample photo bundled for tests and the debug demo is the Content
-Authenticity Initiative's public sample image.
+[Español](#español) · [English](#english)
 
 ---
 
-# Nofilter (español)
+## Español
 
-Nofilter es una app de iPhone que te dice lo que una foto cuenta sobre su
-propio origen — y nada más. Lee la evidencia que viaja *dentro* del archivo y
-la informa con honestidad, en palabras llanas.
+Nofilter es una app de iPhone que busca en una foto pistas sobre su origen y
+te las explica en palabras llanas, sin prometer más de lo que sabe.
 
-**Qué hace:** lee las credenciales de contenido C2PA (origen firmado, con
-veredicto citable tipo *“Hecha con …”*); muestra pistas de metadatos de
-herramientas de edición; analiza la textura y los patrones de compresión
-(estadística calibrada, primera versión); y ofrece una segunda opinión
-externa opcional con **tu propia clave** de OpenAI, Claude, Gemini, Grok,
-Mistral, OpenRouter u otro servicio compatible con el formato de chat de
-OpenAI, con consentimiento en cada escaneo y contacto únicamente con el
-proveedor que elijas. Las fotos pueden venir de la cámara, la fototeca o la
-app Archivos. Galería con historial e
-informes compartibles, en español e inglés.
+### Qué hace
 
-**Qué no promete:** ninguna detección es infalible; “no se han encontrado
-señales de IA” **nunca** significa “no es IA”; y la confianza se expresa con
-palabras, no con porcentajes.
+- **Lee el origen firmado (C2PA Content Credentials).** Si la foto lleva
+  credenciales, muestra con qué se hizo: *«Hecha con …»*.
+- **Busca pistas en los metadatos** que dejan algunas herramientas de edición.
+- **Analiza la imagen en el teléfono:** textura, suavidad y patrones de
+  compresión. Es estadística, no una red neuronal.
+- **Pide una segunda opinión a una IA (opcional),** con tu propia clave.
+- **Guarda un historial** en el dispositivo y permite compartir cada informe
+  como imagen.
+- **Funciona en español e inglés.**
 
-**Privacidad:** todo funciona dentro del teléfono, sin cuentas, sin analítica
-y sin conexiones. La única excepción es la segunda opinión externa, opcional y
-con consentimiento por escaneo.
+### De dónde pueden venir las fotos
 
-**Compilar e instalar gratis:** Xcode 15+, abrir `Nofilter.xcodeproj`, elegir
-tu equipo personal en *Signing & Capabilities* y pulsar Run con el iPhone
-conectado. Con un Apple ID gratuito hay que repetir Run cada ~7 días.
+- La cámara
+- La fototeca
+- La app Archivos (iCloud Drive, Descargas…)
 
-Nofilter no está afiliada a Apple, Google, OpenAI ni a ningún otro proveedor. Licencia
-[MIT](LICENSE).
+### Proveedores de IA compatibles
+
+| Proveedor | Qué aporta |
+|---|---|
+| OpenAI | Verificación oficial de origen de OpenAI y opinión visual |
+| Claude | Opinión visual |
+| Gemini | Opinión visual |
+| Grok | Opinión visual |
+| Mistral | Opinión visual |
+| OpenRouter | Opinión visual |
+| Otra API | Opinión visual de cualquier servicio HTTPS compatible con el formato de chat de OpenAI |
+
+Para usar uno, abre **Ajustes**, elige el proveedor y pega tu clave. También
+puedes cambiar el modelo, siempre que acepte fotos. El proveedor puede cobrarte
+por el uso de su API.
+
+### Qué no promete
+
+- **Ninguna detección es infalible.** Puede equivocarse en ambos sentidos.
+- **«No se han encontrado señales de IA» no significa «no es IA».**
+- **La opinión de una IA es una señal más,** no un veredicto.
+- **La confianza se expresa con palabras,** no con porcentajes.
+
+### Privacidad
+
+- Sin cuentas, sin analítica y sin servidores propios.
+- El análisis principal se hace dentro del teléfono.
+- La foto solo sale de él si pides la segunda opinión, y la app te pide
+  permiso cada vez.
+- Antes de enviarla se eliminan la ubicación y los metadatos de edición.
+- Las claves se guardan en el llavero de iOS (Keychain).
+
+### Instalación
+
+Necesitas un Mac con Xcode 16 o posterior y un iPhone con iOS 17 o posterior.
+
+1. Clona el repositorio:
+
+   ```bash
+   git clone https://github.com/PNGG27/Nofilter.git
+   ```
+
+2. Abre `Nofilter.xcodeproj` en Xcode.
+3. En *Signing & Capabilities*, elige tu equipo personal.
+4. Conecta el iPhone, selecciónalo y pulsa **Run**.
+5. Si iOS no confía en el desarrollador, ve a Ajustes → General → VPN y
+   gestión de dispositivos, y confía en tu Apple ID.
+
+Con un Apple ID gratuito, la app caduca a los 7 días más o menos. Pulsa **Run**
+otra vez para renovarla.
+
+### Contribuir
+
+Las aportaciones son bienvenidas. Abre un *issue* para contar un fallo o una
+idea, o envía un *pull request*. Antes de enviarlo, pasa los tests en Xcode con
+**Cmd+U**. No incluyas nunca claves de API.
+
+### Autor
+
+Creado y dirigido por [PNGG27](https://github.com/PNGG27), y desarrollado con
+ayuda de AirBuild y Claude.
+
+---
+
+## English
+
+Nofilter is an iPhone app that looks for clues about a photo's origin and
+explains them in plain words, without promising more than it knows.
+
+### What it does
+
+- **Reads signed provenance (C2PA Content Credentials).** If the photo carries
+  credentials, it shows what made it: *“Made with …”*.
+- **Looks for metadata hints** left by some editing tools.
+- **Analyzes the image on your phone:** texture, smoothness and compression
+  patterns. This is statistics, not a neural network.
+- **Asks an AI for a second opinion (optional),** with your own key.
+- **Keeps a history** on the device and lets you share each report as an image.
+- **Works in Spanish and English.**
+
+### Where photos can come from
+
+- The camera
+- Your photo library
+- The Files app (iCloud Drive, Downloads…)
+
+### Supported AI providers
+
+| Provider | What it adds |
+|---|---|
+| OpenAI | OpenAI's official provenance check and a visual opinion |
+| Claude | Visual opinion |
+| Gemini | Visual opinion |
+| Grok | Visual opinion |
+| Mistral | Visual opinion |
+| OpenRouter | Visual opinion |
+| Other API | Visual opinion from any HTTPS service compatible with the OpenAI chat format |
+
+To use one, open **Settings**, choose the provider and paste your key. You can
+also change the model, as long as it accepts photos. The provider may charge
+you for using its API.
+
+### What it does not promise
+
+- **No detection is infallible.** It can be wrong in either direction.
+- **“No AI signals found” does not mean “this is not AI”.**
+- **An AI's opinion is one more signal,** not a verdict.
+- **Confidence is given in words,** not percentages.
+
+### Privacy
+
+- No accounts, no analytics and no servers of our own.
+- The main analysis happens on your phone.
+- The photo only leaves it if you ask for the second opinion, and the app asks
+  for your permission every time.
+- Location and editing metadata are removed before it is sent.
+- Keys are stored in the iOS Keychain.
+
+### Installation
+
+You need a Mac with Xcode 16 or later and an iPhone with iOS 17 or later.
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/PNGG27/Nofilter.git
+   ```
+
+2. Open `Nofilter.xcodeproj` in Xcode.
+3. In *Signing & Capabilities*, choose your personal team.
+4. Connect your iPhone, select it and press **Run**.
+5. If iOS does not trust the developer, go to Settings → General → VPN &
+   Device Management and trust your Apple ID.
+
+With a free Apple ID, the app expires after about 7 days. Press **Run** again
+to renew it.
+
+### Contributing
+
+Contributions are welcome. Open an issue to report a bug or share an idea, or
+send a pull request. Before sending it, run the tests in Xcode with **Cmd+U**.
+Never include API keys.
+
+### Author
+
+Created and directed by [PNGG27](https://github.com/PNGG27), and developed with
+help from AirBuild and Claude.
+
+---
+
+## Licencia y avisos · License and notices
+
+[MIT](LICENSE) — Copyright (c) 2026 PNGG27.
+
+- [c2pa-swift](https://github.com/contentauth/c2pa-swift) is licensed under
+  Apache-2.0, Copyright the Content Authenticity Initiative contributors.
+- The bundled C2PA sample photo is the Content Authenticity Initiative's public
+  sample image.
+- Nofilter is an independent project. It is not affiliated with or endorsed by
+  Apple, Google, OpenAI or any other provider mentioned here. SynthID is a
+  Google technology.
