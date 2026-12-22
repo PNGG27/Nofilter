@@ -297,7 +297,7 @@ private struct ExternalRow: View {
         case .running:
             HStack(spacing: 8) {
                 ProgressView()
-                Text("report.external.runningProvider \(live?.provider?.displayName ?? String())")
+                Text("report.external.runningProvider \(live?.shownProviderName ?? String())")
                     .foregroundStyle(.secondary)
             }
         case .failed:
@@ -349,7 +349,7 @@ private struct ExternalRow: View {
 
     private func resultEntry(_ result: ExternalSignal) -> some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text(verbatim: result.provider?.displayName ?? String(localized: "report.external.rowName"))
+            Text(verbatim: result.shownProviderName ?? String(localized: "report.external.rowName"))
                 .font(.footnote.weight(.semibold))
                 .foregroundStyle(.secondary)
             Text(result.summary ?? "")

@@ -32,6 +32,8 @@ final class AppModel {
     private func refreshConfiguredProviders() {
         configuredProviders = AIProvider.allCases.filter {
             KeychainStore.read(account: $0.keychainAccount) != nil
+                && ProviderPreferences.model(for: $0) != nil
+                && ($0 != .custom || ProviderPreferences.customBaseURL() != nil)
         }
     }
 
@@ -111,6 +113,22 @@ final class AppModel {
         refreshConfiguredProviders()
     }
 
+    func saveModel(_ name: String, for provider: AIProvider) {
+        ProviderPreferences.setModel(name, for: provider)
+        refreshConfiguredProviders()
+    }
+
+    /// A key belongs to the service it was typed for: pointing the custom
+    /// provider at another host forgets the old key instead of sending it
+    /// there.
+    func saveCustomBaseURL(_ url: URL) {
+        if ProviderPreferences.customBaseURL()?.host() != url.host() {
+            KeychainStore.delete(account: AIProvider.custom.keychainAccount)
+        }
+        ProviderPreferences.setCustomBaseURL(url)
+        refreshConfiguredProviders()
+    }
+
     func removeAPIKey(for provider: AIProvider) {
         KeychainStore.delete(account: provider.keychainAccount)
         refreshConfiguredProviders()
@@ -126,7 +144,8 @@ final class AppModel {
               var report = current.report
         else { return }
 
-        let running = ExternalSignal(status: .running, provider: provider)
+        var running = ExternalSignal(status: .running, provider: provider)
+        running.providerName = provider.displayName
         report.external = running
         current.report = report
         upsert(current)
@@ -253,6 +272,8 @@ final class AppModel {
         guard var record = scans.first(where: { $0.id == recordID }),
               var report = record.report
         else { return }
+        var signal = signal
+        signal.providerName = report.external?.providerName
         if signal.status == .completed {
             // Completed answers accumulate as per-provider sub-entries.
             report.externalResults.append(signal)

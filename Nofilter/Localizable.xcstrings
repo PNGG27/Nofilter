@@ -1425,38 +1425,6 @@
         }
       }
     },
-    "settings.provider.claude.detail" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A vision opinion on any photo — one more signal, with its confidence. No official origin verification."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Opinión de visión sobre cualquier foto — una señal más, con su confianza. Sin verificación oficial de origen."
-          }
-        }
-      }
-    },
-    "settings.provider.google.detail" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A vision opinion on any photo — one more signal, with its confidence. No official origin verification."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Opinión de visión sobre cualquier foto — una señal más, con su confianza. Sin verificación oficial de origen."
-          }
-        }
-      }
-    },
     "settings.provider.noKey" : {
       "localizations" : {
         "en" : {
@@ -1617,6 +1585,22 @@
         }
       }
     },
+    "settings.provider.vision.detail" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A vision opinion on any photo — one more signal, with its confidence. No official origin verification."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opinión de visión sobre cualquier foto — una señal más, con su confianza. Sin verificación oficial de origen."
+          }
+        }
+      }
+    },
     "home.pickFromFiles" : {
       "localizations" : {
         "en" : {
@@ -1629,6 +1613,182 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Adjuntar una foto desde Archivos"
+          }
+        }
+      }
+    },
+    "externalError.modelNotFound" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The provider doesn’t recognize that model or address. Check them in Settings."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El proveedor no reconoce ese modelo o esa dirección. Revísalos en Ajustes."
+          }
+        }
+      }
+    },
+    "settings.provider.custom" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Other API"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otra API"
+          }
+        }
+      }
+    },
+    "settings.provider.custom.detail" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Any service compatible with the OpenAI chat format. The photo and your key go to the address you enter, so use one you trust. The model must accept photos."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cualquier servicio compatible con el formato de chat de OpenAI. La foto y tu clave van a la dirección que pongas, así que usa una de confianza. El modelo tiene que aceptar fotos."
+          }
+        }
+      }
+    },
+    "settings.custom.address" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Address"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dirección"
+          }
+        }
+      }
+    },
+    "settings.custom.address.error" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter a valid address that starts with https://."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pon una dirección válida que empiece por https://."
+          }
+        }
+      }
+    },
+    "settings.model.header" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Model"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modelo"
+          }
+        }
+      }
+    },
+    "settings.model.footer" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leave it blank to use the recommended model. If you change it, pick one that accepts photos."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Déjalo en blanco para usar el modelo recomendado. Si lo cambias, elige uno que acepte fotos."
+          }
+        }
+      }
+    },
+    "settings.model.footer.custom" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The exact model name your service uses."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El nombre exacto del modelo en tu servicio."
+          }
+        }
+      }
+    },
+    "settings.model.missing" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter the model name."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pon el nombre del modelo."
+          }
+        }
+      }
+    },
+    "settings.key.missing" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The API key is still missing."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Falta la clave de API."
+          }
+        }
+      }
+    },
+    "settings.saved" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saved"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guardado"
           }
         }
       }

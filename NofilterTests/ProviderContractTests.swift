@@ -19,6 +19,44 @@ final class ProviderContractTests: XCTestCase {
         }
     }
 
+    func testCustomAddressIsNormalizedAndHTTPSOnly() {
+        let expected = "https://api.example.com/v1"
+        for input in ["https://api.example.com/v1", " api.example.com/v1/ ",
+                      "https://api.example.com/v1/chat/completions"] {
+            XCTAssertEqual(ProviderPreferences.normalizedBaseURL(input)?.absoluteString, expected)
+        }
+        for input in ["", "http://api.example.com/v1", "ftp://example.com",
+                      "https://user:pass@example.com/v1"] {
+            XCTAssertNil(ProviderPreferences.normalizedBaseURL(input), "should reject \(input)")
+        }
+    }
+
+    func testModelOverrideFallsBackToDefaultWhenCleared() throws {
+        let suite = "ProviderContractTests-\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+
+        XCTAssertEqual(ProviderPreferences.model(for: .xai, in: defaults), AIProvider.xai.defaultVisionModel)
+        ProviderPreferences.setModel(" other-model ", for: .xai, in: defaults)
+        XCTAssertEqual(ProviderPreferences.model(for: .xai, in: defaults), "other-model")
+        ProviderPreferences.setModel("  ", for: .xai, in: defaults)
+        XCTAssertEqual(ProviderPreferences.model(for: .xai, in: defaults), AIProvider.xai.defaultVisionModel)
+        XCTAssertNil(ProviderPreferences.model(for: .custom, in: defaults))
+    }
+
+    func testChatCompletionsRequestShape() throws {
+        let request = try ExternalAIClient.chatCompletionsRequest(
+            baseURL: URL(string: "https://api.example.com/v1")!,
+            model: "vision-1", tokenLimitField: "max_tokens",
+            imageData: Data([1, 2, 3]), apiKey: "k", replyLanguageName: "English")
+        XCTAssertEqual(request.url?.absoluteString, "https://api.example.com/v1/chat/completions")
+        XCTAssertEqual(request.value(forHTTPHeaderField: "Authorization"), "Bearer k")
+        let body = try XCTUnwrap(request.httpBody)
+        let json = try XCTUnwrap(JSONSerialization.jsonObject(with: body) as? [String: Any])
+        XCTAssertEqual(json["model"] as? String, "vision-1")
+        XCTAssertNotNil(json["max_tokens"])
+    }
+
     func testLegacyRecordMigratesToPerProviderResults() throws {
         // Build a record the pre-1.0 way (one completed answer in `external`,
         // no `externalResults`), encode it, strip the new key, decode: the
