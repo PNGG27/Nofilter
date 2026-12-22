@@ -10,12 +10,20 @@ final class AppModel {
     private let store: ScanStore
 
     private(set) var scans: [ScanRecord] = []
-    private(set) var hasAPIKey = false
+    /// Providers with a key saved. The choice of whom to ask happens in the
+    /// consent sheet, never in Settings.
+    private(set) var configuredProviders: [AIProvider] = []
 
     init(store: ScanStore = ScanStore()) {
         self.store = store
         scans = store.loadAll()
-        hasAPIKey = KeychainStore.read() != nil
+        refreshConfiguredProviders()
+    }
+
+    private func refreshConfiguredProviders() {
+        configuredProviders = AIProvider.allCases.filter {
+            KeychainStore.read(account: $0.keychainAccount) != nil
+        }
     }
 
     // MARK: - Importing
@@ -88,36 +96,36 @@ final class AppModel {
 
     // MARK: - External second opinion
 
-    func saveAPIKey(_ key: String) throws {
-        try KeychainStore.save(key)
-        hasAPIKey = KeychainStore.read() != nil
+    func saveAPIKey(_ key: String, for provider: AIProvider) throws {
+        try KeychainStore.save(key, account: provider.keychainAccount)
+        refreshConfiguredProviders()
     }
 
-    func removeAPIKey() {
-        KeychainStore.delete()
-        hasAPIKey = KeychainStore.read() != nil
+    func removeAPIKey(for provider: AIProvider) {
+        KeychainStore.delete(account: provider.keychainAccount)
+        refreshConfiguredProviders()
     }
 
-    /// Runs the consented external check for one scan: the official OpenAI
-    /// provenance verification plus a vision-model read, straight from the
-    /// phone to the provider.
-    func runExternalCheck(for record: ScanRecord) async {
-        guard hasAPIKey, let apiKey = KeychainStore.read(),
+    /// Runs the consented external check for one scan, against the provider
+    /// named in the consent sheet. OpenAI additionally runs the official
+    /// provenance verification; the others give a vision-model read.
+    /// Requests go straight from the phone to the provider.
+    func runExternalCheck(for record: ScanRecord, provider: AIProvider) async {
+        guard let apiKey = KeychainStore.read(account: provider.keychainAccount),
               var current = scans.first(where: { $0.id == record.id }),
               var report = current.report
         else { return }
 
-        var external = ExternalSignal(status: .running)
-        report.external = external
+        let running = ExternalSignal(status: .running, provider: provider)
+        report.external = running
         current.report = report
         upsert(current)
 
         guard let photoData = try? Data(contentsOf: store.photoURL(for: current)) else {
             finishExternal(current.id, signal: ExternalSignal(
                 status: .failed,
-                summary: nil, confidenceWord: nil,
-                errorText: String(localized: "externalError.network"),
-                officialC2PADetected: nil, officialC2PAModel: nil, officialSynthIDDetection: nil
+                provider: provider,
+                errorText: String(localized: "externalError.network")
             ))
             return
         }
@@ -129,9 +137,8 @@ final class AppModel {
         guard let uploadData = ExternalAIClient.metadataStrippedJPEG(from: photoData) else {
             finishExternal(current.id, signal: ExternalSignal(
                 status: .failed,
-                summary: nil, confidenceWord: nil,
-                errorText: String(localized: "externalError.network"),
-                officialC2PADetected: nil, officialC2PAModel: nil, officialSynthIDDetection: nil
+                provider: provider,
+                errorText: String(localized: "externalError.network")
             ))
             return
         }
@@ -139,6 +146,37 @@ final class AppModel {
         let replyLanguageName = Locale.preferredLanguages.first.map { language in
             Locale.current.localizedString(forLanguageCode: Locale(identifier: language).language.languageCode?.identifier ?? "en") ?? "English"
         } ?? "English"
+
+        // Vision-only providers: one call, one opinion, never a verdict.
+        guard provider.supportsOfficialProvenance else {
+            do {
+                let line = try await ExternalAIClient.visionAnalysis(
+                    provider: provider,
+                    imageData: uploadData,
+                    apiKey: apiKey,
+                    replyLanguageName: replyLanguageName
+                )
+                finishExternal(current.id, signal: ExternalSignal(
+                    status: .completed,
+                    provider: provider,
+                    summary: line,
+                    confidenceWord: Self.confidenceWord(fromVisionLine: line)
+                ))
+            } catch let error as ExternalAIClient.ExternalError {
+                finishExternal(current.id, signal: ExternalSignal(
+                    status: .failed,
+                    provider: provider,
+                    errorText: error.localizedDescription
+                ))
+            } catch {
+                finishExternal(current.id, signal: ExternalSignal(
+                    status: .failed,
+                    provider: provider,
+                    errorText: ExternalAIClient.ExternalError.network(error.localizedDescription).localizedDescription
+                ))
+            }
+            return
+        }
 
         var finding: ExternalAIClient.ProvenanceFinding?
         var visionLine: String?
@@ -157,6 +195,7 @@ final class AppModel {
         if failure == nil || finding != nil {
             do {
                 visionLine = try await ExternalAIClient.visionAnalysis(
+                    provider: provider,
                     imageData: uploadData,
                     apiKey: apiKey,
                     replyLanguageName: replyLanguageName
@@ -169,52 +208,52 @@ final class AppModel {
         }
 
         if let finding, let visionLine {
-            let synthID: Bool? = finding.synthIDDetection
-            external = ExternalSignal(
+            finishExternal(current.id, signal: ExternalSignal(
                 status: .completed,
+                provider: provider,
                 summary: visionLine,
                 confidenceWord: Self.confidenceWord(fromVisionLine: visionLine),
-                errorText: nil,
                 officialC2PADetected: finding.c2paDetected,
                 officialC2PAModel: finding.c2paModel,
-                officialSynthIDDetection: synthID
-            )
+                officialSynthIDDetection: finding.synthIDDetection
+            ))
         } else if let finding {
             let synthID = finding.synthIDDetection
             let summaryKey = synthID == true
                 ? "external.officialDetectedSynthID"
                 : (finding.c2paDetected ? "external.officialDetectedC2PA" : "external.officialNotDetected")
-            external = ExternalSignal(
+            finishExternal(current.id, signal: ExternalSignal(
                 status: .completed,
+                provider: provider,
                 summary: String(localized: String.LocalizationValue(summaryKey)),
-                confidenceWord: nil,
-                errorText: nil,
                 officialC2PADetected: finding.c2paDetected,
                 officialC2PAModel: finding.c2paModel,
                 officialSynthIDDetection: synthID
-            )
+            ))
         } else {
-            external = ExternalSignal(
+            finishExternal(current.id, signal: ExternalSignal(
                 status: .failed,
-                summary: nil,
-                confidenceWord: nil,
-                errorText: failure?.localizedDescription,
-                officialC2PADetected: nil, officialC2PAModel: nil, officialSynthIDDetection: nil
-            )
+                provider: provider,
+                errorText: failure?.localizedDescription
+            ))
         }
-        finishExternal(record.id, signal: external)
     }
 
     private func finishExternal(_ recordID: UUID, signal: ExternalSignal) {
         guard var record = scans.first(where: { $0.id == recordID }),
               var report = record.report
         else { return }
-        report.external = signal
-        if signal.status != .running {
+        if signal.status == .completed {
+            // Completed answers accumulate as per-provider sub-entries.
+            report.externalResults.append(signal)
+            report.external = nil
             let merged = AnalysisEngine.combinedVerdict(
-                origin: report.origin, visual: report.visual, external: signal
+                origin: report.origin, visual: report.visual, externals: report.externalResults
             )
             report.verdict = merged.verdict
+        } else {
+            // Running or failed: live state of the latest attempt.
+            report.external = signal
         }
         record.report = report
         upsert(record)

@@ -21,9 +21,58 @@ enum ScanSource: String, Codable {
 struct ScanReport: Codable, Equatable, Hashable {
     var origin: OriginSignal
     var visual: VisualSignal
+    /// Live state of the most recent external run (running/failed), or the
+    /// pending pre-run slot. Completed answers move to `externalResults`.
     var external: ExternalSignal?
+    /// Completed external answers, one entry per provider run. Each lands
+    /// as its own sub-entry; none may ever override the citable origin.
+    var externalResults: [ExternalSignal] = []
     /// Combined reading; recomputed whenever any signal updates.
     var verdict: Verdict
+
+    private enum CodingKeys: String, CodingKey {
+        case origin, visual, external, externalResults, verdict
+    }
+
+    init(
+        origin: OriginSignal,
+        visual: VisualSignal,
+        external: ExternalSignal?,
+        externalResults: [ExternalSignal] = [],
+        verdict: Verdict
+    ) {
+        self.origin = origin
+        self.visual = visual
+        self.external = external
+        self.externalResults = externalResults
+        self.verdict = verdict
+    }
+
+    /// Migration: records saved before 1.0 hold a single completed OpenAI
+    /// answer in `external` and have no `externalResults`.
+    init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        origin = try container.decode(OriginSignal.self, forKey: .origin)
+        visual = try container.decode(VisualSignal.self, forKey: .visual)
+        external = try container.decodeIfPresent(ExternalSignal.self, forKey: .external)
+        if let stored = try container.decodeIfPresent([ExternalSignal].self, forKey: .externalResults) {
+            externalResults = stored
+        } else if let legacy = external, legacy.status == .completed {
+            externalResults = [ExternalSignal(
+                status: .completed,
+                provider: .openai,
+                summary: legacy.summary,
+                confidenceWord: legacy.confidenceWord,
+                officialC2PADetected: legacy.officialC2PADetected,
+                officialC2PAModel: legacy.officialC2PAModel,
+                officialSynthIDDetection: legacy.officialSynthIDDetection
+            )]
+            external = nil
+        } else {
+            externalResults = []
+        }
+        verdict = try container.decode(Verdict.self, forKey: .verdict)
+    }
 }
 
 /// Layer 1 — provenance. The only citable layer.
@@ -66,6 +115,8 @@ struct ExternalSignal: Codable, Equatable, Hashable {
     }
 
     var status: Status
+    /// Which provider produced (or is producing) this signal.
+    var provider: AIProvider?
     /// One-line result from the provider, in the provider's own terms.
     var summary: String?
     /// Provider-side confidence wording, when the provider gives one.
@@ -73,10 +124,31 @@ struct ExternalSignal: Codable, Equatable, Hashable {
     /// Error detail for the row's retry state.
     var errorText: String?
     /// Official provenance-check findings, machine-readable for the merge.
+    /// Only ever set for the provider that offers an official check.
     var officialC2PADetected: Bool?
     var officialC2PAModel: String?
     /// `nil` = the check did not apply or could not run.
     var officialSynthIDDetection: Bool?
+
+    init(
+        status: Status,
+        provider: AIProvider? = nil,
+        summary: String? = nil,
+        confidenceWord: String? = nil,
+        errorText: String? = nil,
+        officialC2PADetected: Bool? = nil,
+        officialC2PAModel: String? = nil,
+        officialSynthIDDetection: Bool? = nil
+    ) {
+        self.status = status
+        self.provider = provider
+        self.summary = summary
+        self.confidenceWord = confidenceWord
+        self.errorText = errorText
+        self.officialC2PADetected = officialC2PADetected
+        self.officialC2PAModel = officialC2PAModel
+        self.officialSynthIDDetection = officialSynthIDDetection
+    }
 }
 
 enum Verdict: Codable, Equatable, Hashable {

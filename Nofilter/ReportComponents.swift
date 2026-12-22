@@ -183,11 +183,22 @@ struct ConfidenceExplainerView: View {
     }
 }
 
-/// §9.2 consent sheet: shows the exact photo, per scan, every time.
+/// §9.2 consent sheet: shows the exact photo, per scan, every time. When
+/// more than one provider has a key, it gains a plain provider choice; the
+/// chosen provider is always named in the headline and body.
 struct ConsentSheetView: View {
     @Environment(\.dismiss) private var dismiss
     let image: UIImage
-    let onSend: () -> Void
+    let providers: [AIProvider]
+    let onSend: (AIProvider) -> Void
+    @State private var selection: AIProvider
+
+    init(image: UIImage, providers: [AIProvider], onSend: @escaping (AIProvider) -> Void) {
+        self.image = image
+        self.providers = providers
+        self.onSend = onSend
+        _selection = State(initialValue: providers.first ?? .openai)
+    }
 
     var body: some View {
         VStack(spacing: 16) {
@@ -197,16 +208,27 @@ struct ConsentSheetView: View {
                 .frame(maxHeight: 220)
                 .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
                 .accessibilityHidden(true)
-            Text("consent.headline")
+            if providers.count > 1 {
+                Picker("settings.provider.label", selection: $selection) {
+                    ForEach(providers) { provider in
+                        Text(verbatim: provider.displayName).tag(provider)
+                    }
+                }
+                .pickerStyle(.segmented)
+            }
+            Text("consent.headline \(selection.displayName)")
                 .font(.headline)
-            Text("consent.body")
+                .multilineTextAlignment(.center)
+            Text(selection.supportsOfficialProvenance
+                 ? String(localized: "consent.body.openai")
+                 : String(localized: "consent.body.vision \(selection.displayName)"))
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, 8)
             Button {
                 dismiss()
-                onSend()
+                onSend(selection)
             } label: {
                 Text("consent.send")
                     .frame(maxWidth: .infinity)

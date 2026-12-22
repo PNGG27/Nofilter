@@ -1,1478 +1,1558 @@
 {
-  "sourceLanguage": "en",
-  "strings": {
-    "accessibility.analysisComplete %@ %@": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Analysis complete: %@, confidence %@."
+  "sourceLanguage" : "en",
+  "strings" : {
+    "accessibility.analysisComplete %@ %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Analysis complete: %@, confidence %@."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Análisis completado: %@, confianza %@."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Análisis completado: %@, confianza %@."
           }
         }
       }
     },
-    "camera.caption": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Point at the poster you want to check."
+    "camera.caption" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Point at the poster you want to check."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apunta al cartel que quieres comprobar."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apunta al cartel que quieres comprobar."
           }
         }
       }
     },
-    "camera.close": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Close"
+    "camera.close" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cerrar"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cerrar"
           }
         }
       }
     },
-    "camera.denied.body": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "To photograph a poster, allow camera access in Settings. You can also pick a photo from your library."
+    "camera.denied.body" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To photograph a poster, allow camera access in Settings. You can also pick a photo from your library."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Para fotografiar un cartel, permite la cámara en Ajustes. También puedes elegir una foto de la biblioteca."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para fotografiar un cartel, permite la cámara en Ajustes. También puedes elegir una foto de la biblioteca."
           }
         }
       }
     },
-    "camera.denied.chooseLibrary": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Choose from Library"
+    "camera.denied.chooseLibrary" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose from Library"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Elegir de la biblioteca"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elegir de la biblioteca"
           }
         }
       }
     },
-    "camera.denied.headline": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Camera access needed"
+    "camera.denied.headline" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Camera access needed"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Se necesita la cámara"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se necesita la cámara"
           }
         }
       }
     },
-    "camera.denied.openSettings": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open Settings"
+    "camera.denied.openSettings" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Settings"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Abrir Ajustes"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir Ajustes"
           }
         }
       }
     },
-    "camera.shutter": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Take photo"
+    "camera.shutter" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Take photo"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hacer foto"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hacer foto"
           }
         }
       }
     },
-    "common.cancel": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cancel"
+    "common.cancel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cancelar"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancelar"
           }
         }
       }
     },
-    "common.done": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Done"
+    "common.done" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Done"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Listo"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Listo"
           }
         }
       }
     },
-    "common.ok": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "OK"
+    "common.ok" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "OK"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
           }
         }
       }
     },
-    "confidence.high": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "High"
+    "confidence.high" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "High"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Alta"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alta"
           }
         }
       }
     },
-    "confidence.low": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Low"
+    "confidence.low" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Low"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Baja"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Baja"
           }
         }
       }
     },
-    "confidence.medium": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Medium"
+    "confidence.medium" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Medium"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Media"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Media"
           }
         }
       }
     },
-    "consent.body": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The photo and the analysis instruction will be sent to OpenAI. The reply is one more signal, not a certainty."
+    "consent.send" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Se enviará la foto y la instrucción de análisis a OpenAI. La respuesta es una señal más, no una certeza."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enviar"
           }
         }
       }
     },
-    "consent.headline": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Send this photo to an external AI"
+    "external.officialDetectedC2PA" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The official check detected OpenAI Content Credentials."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Enviar esta foto a una IA externa"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La verificación oficial detectó Content Credentials de OpenAI."
           }
         }
       }
     },
-    "consent.send": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Send"
+    "external.officialDetectedSynthID" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The official check detected an OpenAI watermark."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Enviar"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La verificación oficial detectó una marca de agua de OpenAI."
           }
         }
       }
     },
-    "external.officialDetectedC2PA": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The official check detected OpenAI Content Credentials."
+    "external.officialNotDetected" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The official check found no OpenAI provenance signals."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "La verificación oficial detectó Content Credentials de OpenAI."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La verificación oficial no encontró señales de origen de OpenAI."
           }
         }
       }
     },
-    "external.officialDetectedSynthID": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The official check detected an OpenAI watermark."
+    "externalError.badKey" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The key was rejected. Check it in Settings."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "La verificación oficial detectó una marca de agua de OpenAI."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La clave fue rechazada. Revísala en Ajustes."
           }
         }
       }
     },
-    "external.officialNotDetected": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The official check found no OpenAI provenance signals."
+    "externalError.network" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No connection to the provider."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "La verificación oficial no encontró señales de origen de OpenAI."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin conexión con el proveedor."
           }
         }
       }
     },
-    "externalError.badKey": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The key was rejected. Check it in Settings."
+    "externalError.noAccess" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your OpenAI organization doesn't have access to this check."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "La clave fue rechazada. Revísala en Ajustes."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu organización de OpenAI no tiene acceso a esta comprobación."
           }
         }
       }
     },
-    "externalError.network": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No connection to the provider."
+    "externalError.rateLimited" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Too many requests. Try again in a moment."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sin conexión con el proveedor."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Demasiadas solicitudes. Prueba en un momento."
           }
         }
       }
     },
-    "externalError.noAccess": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your OpenAI organization doesn't have access to this check."
+    "externalError.server" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The provider had a problem. Try again later."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tu organización de OpenAI no tiene acceso a esta comprobación."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El proveedor tuvo un problema. Prueba más tarde."
           }
         }
       }
     },
-    "externalError.rateLimited": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Too many requests. Try again in a moment."
+    "home.empty.body" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Photograph a poster or pick a photo from your library. The analysis happens on your phone: your photo never leaves it."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Demasiadas solicitudes. Prueba en un momento."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fotografía un cartel o elige una foto de la biblioteca. El análisis se hace dentro de tu teléfono: tu foto no sale de él."
           }
         }
       }
     },
-    "externalError.server": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The provider had a problem. Try again later."
+    "home.empty.headline" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI or not? Check it here."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "El proveedor tuvo un problema. Prueba más tarde."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Es IA o no? Compruébalo aquí."
           }
         }
       }
     },
-    "home.empty.body": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Photograph a poster or pick a photo from your library. The analysis happens on your phone: your photo never leaves it."
+    "home.importFailed.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't import that photo"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fotografía un cartel o elige una foto de la biblioteca. El análisis se hace dentro de tu teléfono: tu foto no sale de él."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo importar esa foto"
           }
         }
       }
     },
-    "home.empty.headline": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "AI or not? Check it here."
+    "home.pickFromLibrary" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose from your library"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "¿Es IA o no? Compruébalo aquí."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elegir de la biblioteca"
           }
         }
       }
     },
-    "home.importFailed.title": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Couldn't import that photo"
+    "home.scanWithCamera" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scan with the camera"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No se pudo importar esa foto"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escanear con la cámara"
           }
         }
       }
     },
-    "home.pickFromLibrary": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Choose from your library"
+    "obs.naturalTexture" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Natural, camera-like texture"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Elegir de la biblioteca"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Textura natural, típica de cámara"
           }
         }
       }
     },
-    "home.scanWithCamera": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Scan with the camera"
+    "obs.strongJPEGGrid" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Strong JPEG re-compression pattern (common in screenshots and social apps)"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Escanear con la cámara"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fuerte patrón de recompresión JPEG (típico de capturas y redes sociales)"
           }
         }
       }
     },
-    "obs.naturalTexture": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Natural, camera-like texture"
+    "obs.unusuallySmooth" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unusually smooth, low-noise texture"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Textura natural, típica de cámara"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Textura inusualmente lisa y sin ruido"
           }
         }
       }
     },
-    "obs.strongJPEGGrid": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Strong JPEG re-compression pattern (common in screenshots and social apps)"
+    "obs.veryUniformTexture" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Very uniform texture across regions"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fuerte patrón de recompresión JPEG (típico de capturas y redes sociales)"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Textura muy uniforme en todas las regiones"
           }
         }
       }
     },
-    "obs.unusuallySmooth": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Unusually smooth, low-noise texture"
+    "report.confidence.explain" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What does confidence mean?"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Textura inusualmente lisa y sin ruido"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Qué significa la confianza?"
           }
         }
       }
     },
-    "obs.veryUniformTexture": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Very uniform texture across regions"
+    "report.confidence.explain.body" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confidence reflects the signals found and the detector's measured performance in real tests. No AI detector is infallible."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Textura muy uniforme en todas las regiones"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La confianza refleja las señales encontradas y la experiencia medida del detector en pruebas reales. Ningún detector de IA es infalible."
           }
         }
       }
     },
-    "report.confidence.explain": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "What does confidence mean?"
+    "report.confidence.explain.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confidence"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "¿Qué significa la confianza?"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confianza"
           }
         }
       }
     },
-    "report.confidence.explain.body": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Confidence reflects the signals found and the detector's measured performance in real tests. No AI detector is infallible."
+    "report.confidence.label" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confidence"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "La confianza refleja las señales encontradas y la experiencia medida del detector en pruebas reales. Ningún detector de IA es infalible."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confianza"
           }
         }
       }
     },
-    "report.confidence.explain.title": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Confidence"
+    "report.delete" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete scan"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Confianza"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eliminar escaneo"
           }
         }
       }
     },
-    "report.confidence.label": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Confidence"
+    "report.delete.confirm.delete" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Confianza"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eliminar"
           }
         }
       }
     },
-    "report.delete": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Delete scan"
+    "report.delete.confirm.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete this scan?"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Eliminar escaneo"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Eliminar este escaneo?"
           }
         }
       }
     },
-    "report.delete.confirm.delete": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Delete"
+    "report.external.ask" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ask an AI"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Eliminar"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Consultar a una IA"
           }
         }
       }
     },
-    "report.delete.confirm.title": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Delete this scan?"
+    "report.external.ask.subline" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sends this photo off your phone"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "¿Eliminar este escaneo?"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envía esta foto fuera de tu teléfono"
           }
         }
       }
     },
-    "report.external.ask": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ask an AI"
+    "report.external.checkKey" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check Key"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Consultar a una IA"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revisar clave"
           }
         }
       }
     },
-    "report.external.ask.subline": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sends this photo off your phone"
+    "report.external.error" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't complete the check. Check your key or connection."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Envía esta foto fuera de tu teléfono"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo completar la consulta. Comprueba la clave o tu conexión."
           }
         }
       }
     },
-    "report.external.checkKey": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Check Key"
+    "report.external.notOracle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It's another signal, not a final verdict."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Revisar clave"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Es otra señal, no un veredicto definitivo."
           }
         }
       }
     },
-    "report.external.error": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Couldn't complete the check. Check your key or connection."
+    "report.external.providerConfidence %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Provider confidence: %@"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No se pudo completar la consulta. Comprueba la clave o tu conexión."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confianza del proveedor: %@"
           }
         }
       }
     },
-    "report.external.notOracle": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "It's another signal, not a final verdict."
+    "report.external.retry" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Try Again"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Es otra señal, no un veredicto definitivo."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reintentar"
           }
         }
       }
     },
-    "report.external.providerConfidence %@": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Provider confidence: %@"
+    "report.external.rowName" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "External second opinion"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Confianza del proveedor: %@"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Segunda opinión externa"
           }
         }
       }
     },
-    "report.external.retry": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Try Again"
+    "report.honesty.footnote" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Screenshots, printing, and many social apps strip the origin: no signals doesn't mean it's not AI."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Reintentar"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las capturas de pantalla, la impresión y muchas apps de redes sociales eliminan el origen: sin señales no significa que no sea IA."
           }
         }
       }
     },
-    "report.external.rowName": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "External second opinion"
+    "report.origin.cameraCapture" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This photo is yours: its metadata describes your camera, not the poster. The visual analysis is what matters here."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Segunda opinión externa"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta foto es tuya: sus metadatos describen tu cámara, no el cartel. El análisis visual es lo que importa aquí."
           }
         }
       }
     },
-    "report.external.running": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Asking…"
+    "report.origin.credentialsFound %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Made with %@"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Consultando…"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hecha con %@"
           }
         }
       }
     },
-    "report.honesty.footnote": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Screenshots, printing, and many social apps strip the origin: no signals doesn't mean it's not AI."
+    "report.origin.metadataHint %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "File metadata: %@"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Las capturas de pantalla, la impresión y muchas apps de redes sociales eliminan el origen: sin señales no significa que no sea IA."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Metadatos del archivo: %@"
           }
         }
       }
     },
-    "report.origin.cameraCapture": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This photo is yours: its metadata describes your camera, not the poster. The visual analysis is what matters here."
+    "report.origin.noCredentials" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No Content Credentials. Many generators don't add them."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Esta foto es tuya: sus metadatos describen tu cámara, no el cartel. El análisis visual es lo que importa aquí."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin Content Credentials. Muchos generadores no las añaden."
           }
         }
       }
     },
-    "report.origin.credentialsFound %@": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Made with %@"
+    "report.origin.readOffline" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Read from the file itself, offline."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hecha con %@"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leído del propio archivo, sin conexión."
           }
         }
       }
     },
-    "report.origin.metadataHint %@": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "File metadata: %@"
+    "report.origin.rowName" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origin (Content Credentials / EXIF)"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Metadatos del archivo: %@"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origen (Content Credentials / EXIF)"
           }
         }
       }
     },
-    "report.origin.noCredentials": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No Content Credentials. Many generators don't add them."
+    "report.share" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share report"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sin Content Credentials. Muchos generadores no las añaden."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compartir informe"
           }
         }
       }
     },
-    "report.origin.readOffline": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Read from the file itself, offline."
+    "report.share.preview" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nofilter report"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Leído del propio archivo, sin conexión."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Informe de Nofilter"
           }
         }
       }
     },
-    "report.origin.rowName": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Origin (Content Credentials / EXIF)"
+    "report.signals.analyzing" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Analyzing…"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Origen (Content Credentials / EXIF)"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Analizando…"
           }
         }
       }
     },
-    "report.share": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Share report"
+    "report.signals.header" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Signals"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Compartir informe"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Señales"
           }
         }
       }
     },
-    "report.share.preview": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nofilter report"
+    "report.visual.rowName" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Visual analysis"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Informe de Nofilter"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Análisis visual"
           }
         }
       }
     },
-    "report.signals.analyzing": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Analyzing…"
+    "settings.key.error" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The key couldn't be saved."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Analizando…"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo guardar la clave."
           }
         }
       }
     },
-    "report.signals.header": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Signals"
+    "settings.key.howToGet" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How to get a key"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Señales"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cómo obtener una clave"
           }
         }
       }
     },
-    "report.visual.rowName": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Visual analysis"
+    "settings.key.placeholder" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "API key"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Análisis visual"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clave de API"
           }
         }
       }
     },
-    "settings.key.error": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The key couldn't be saved."
+    "settings.key.remove" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove key"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No se pudo guardar la clave."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eliminar clave"
           }
         }
       }
     },
-    "settings.key.howToGet": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "How to get a key"
+    "settings.key.remove.confirm.delete" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cómo obtener una clave"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eliminar"
           }
         }
       }
     },
-    "settings.key.placeholder": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "API key"
+    "settings.key.remove.confirm.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete the saved key?"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Clave de API"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Eliminar la clave guardada?"
           }
         }
       }
     },
-    "settings.key.remove": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Remove key"
+    "settings.key.save" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Eliminar clave"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guardar"
           }
         }
       }
     },
-    "settings.key.remove.confirm.delete": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Delete"
+    "settings.key.saved" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Key saved"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Eliminar"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clave guardada"
           }
         }
       }
     },
-    "settings.key.remove.confirm.title": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Delete the saved key?"
+    "settings.key.section" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "API key"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "¿Eliminar la clave guardada?"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clave de API"
           }
         }
       }
     },
-    "settings.key.save": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Save"
+    "settings.privacy.line" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The request goes straight from your phone to the provider you choose. It never passes through our servers, and it's only sent when you confirm it for each scan."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Guardar"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La petición va directa de tu teléfono al proveedor que elijas. No pasa por ningún servidor nuestro, y solo se envía cuando tú lo confirmas en cada escaneo."
           }
         }
       }
     },
-    "settings.key.saved": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Key saved"
+    "settings.provider.label" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Provider"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Clave guardada"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proveedor"
           }
         }
       }
     },
-    "settings.key.section": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "API key"
+    "settings.provider.openai" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OpenAI"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Clave de API"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OpenAI"
           }
         }
       }
     },
-    "settings.privacy.line": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The request goes straight from your phone to the provider. It never passes through our servers, and it's only sent when you confirm it for each scan."
+    "settings.provider.openai.detail" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Official verification of OpenAI images (SynthID + Content Credentials) plus a vision model."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "La petición va directa de tu teléfono al proveedor. No pasa por ningún servidor nuestro, y solo se envía cuando tú lo confirmas en cada escaneo."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verificación oficial de imágenes de OpenAI (SynthID + Content Credentials) y modelo de visión."
           }
         }
       }
     },
-    "settings.provider.label": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Provider"
+    "settings.section.header" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "External second opinion"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Proveedor"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Segunda opinión externa"
           }
         }
       }
     },
-    "settings.provider.openai": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "OpenAI"
+    "settings.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Settings"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "OpenAI"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajustes"
           }
         }
       }
     },
-    "settings.provider.openai.detail": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Official verification of OpenAI images (SynthID + Content Credentials) plus a vision model."
+    "verdict.analyzing.headline" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Analyzing…"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Verificación oficial de imágenes de OpenAI (SynthID + Content Credentials) y modelo de visión."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Analizando…"
           }
         }
       }
     },
-    "settings.section.header": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "External second opinion"
+    "verdict.analyzing.subtitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This happens on your phone."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Segunda opinión externa"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esto ocurre dentro de tu teléfono."
           }
         }
       }
     },
-    "settings.title": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Settings"
+    "verdict.none.headline" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No AI signals found"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ajustes"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se han encontrado señales de IA"
           }
         }
       }
     },
-    "verdict.analyzing.headline": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Analyzing…"
+    "verdict.none.subtitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The analysis found no signs of AI generation. That doesn't prove a human made it."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Analizando…"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El análisis no encontró indicios de generación por IA. Esto no demuestra que sea obra humana."
           }
         }
       }
     },
-    "verdict.analyzing.subtitle": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This happens on your phone."
+    "verdict.provenance.headline %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Made with %@"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Esto ocurre dentro de tu teléfono."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hecha con %@"
           }
         }
       }
     },
-    "verdict.none.headline": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No AI signals found"
+    "verdict.provenance.subtitle %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origin confirmed by Content Credentials in the file itself."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No se han encontrado señales de IA"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origen confirmado por Content Credentials en el propio archivo."
           }
         }
       }
     },
-    "verdict.none.subtitle": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The analysis found no signs of AI generation. That doesn't prove a human made it."
+    "verdict.some.headline" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Some AI signals"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "El análisis no encontró indicios de generación por IA. Esto no demuestra que sea obra humana."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Algunas señales de IA"
           }
         }
       }
     },
-    "verdict.provenance.headline %@": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Made with %@"
+    "verdict.some.subtitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "There are hints of AI, but they're not conclusive."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hecha con %@"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hay indicios de IA, pero no son concluyentes."
           }
         }
       }
     },
-    "verdict.provenance.subtitle %@": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Origin confirmed by Content Credentials in the file itself."
+    "verdict.strong.headline" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Strong AI signals"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Origen confirmado por Content Credentials en el propio archivo."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Señales fuertes de IA"
           }
         }
       }
     },
-    "verdict.some.headline": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Some AI signals"
+    "verdict.strong.subtitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Several signals point to AI generation."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Algunas señales de IA"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Varias señales apuntan a generación por IA."
           }
         }
       }
     },
-    "verdict.some.subtitle": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "There are hints of AI, but they're not conclusive."
+    "visual.detail.none" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No notable visual observations."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hay indicios de IA, pero no son concluyentes."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin observaciones visuales destacables."
           }
         }
       }
     },
-    "verdict.strong.headline": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Strong AI signals"
+    "visual.summary.natural" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It shows natural, camera-like texture."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Señales fuertes de IA"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muestra textura natural, típica de cámara."
           }
         }
       }
     },
-    "verdict.strong.subtitle": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Several signals point to AI generation."
+    "visual.summary.neutral" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No strong visual signs either way."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Varias señales apuntan a generación por IA."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin señales visuales claras en ningún sentido."
           }
         }
       }
     },
-    "visual.detail.none": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No notable visual observations."
+    "visual.summary.smooth" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The photo looks unusually smooth."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sin observaciones visuales destacables."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La foto se ve inusualmente lisa."
           }
         }
       }
     },
-    "visual.summary.natural": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "It shows natural, camera-like texture."
+    "visual.summary.uniform" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Its texture is strikingly even across the photo."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Muestra textura natural, típica de cámara."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Su textura es llamativamente uniforme en toda la foto."
           }
         }
       }
     },
-    "visual.summary.neutral": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No strong visual signs either way."
+    "settings.provider.claude.detail" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A vision opinion on any photo — one more signal, with its confidence. No official origin verification."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sin señales visuales claras en ningún sentido."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opinión de visión sobre cualquier foto — una señal más, con su confianza. Sin verificación oficial de origen."
           }
         }
       }
     },
-    "visual.summary.smooth": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The photo looks unusually smooth."
+    "settings.provider.google.detail" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A vision opinion on any photo — one more signal, with its confidence. No official origin verification."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "La foto se ve inusualmente lisa."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opinión de visión sobre cualquier foto — una señal más, con su confianza. Sin verificación oficial de origen."
           }
         }
       }
     },
-    "visual.summary.uniform": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Its texture is strikingly even across the photo."
+    "settings.provider.noKey" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No key"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Su textura es llamativamente uniforme en toda la foto."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin clave"
+          }
+        }
+      }
+    },
+    "consent.headline %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send this photo to %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enviar esta foto a %@"
+          }
+        }
+      }
+    },
+    "consent.body.openai" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The photo, without location metadata, and the analysis instruction go to OpenAI. It's the only one that verifies origin officially; the reply is still one more signal, not a certainty."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La foto, sin metadatos de ubicación, y la instrucción de análisis van a OpenAI. Es la única que verifica el origen de forma oficial; la respuesta sigue siendo una señal más, no una certeza."
+          }
+        }
+      }
+    },
+    "consent.body.vision %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The photo, without location metadata, and the analysis instruction go to %@. It gives an opinion on what it sees — no official origin check — and its reply is one more signal with its confidence, not a certainty."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La foto, sin metadatos de ubicación, y la instrucción de análisis van a %@. Opina sobre lo que ve — sin verificación oficial de origen — y su respuesta es una señal más con su confianza, no una certeza."
+          }
+        }
+      }
+    },
+    "report.external.askProvider %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ask %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Consultar a %@"
+          }
+        }
+      }
+    },
+    "report.external.runningProvider %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Asking %@…"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Consultando a %@…"
           }
         }
       }
     }
   },
-  "version": "1.0"
+  "version" : "1.0"
 }

@@ -2,8 +2,9 @@ import Foundation
 import UIKit
 
 /// Layer 3 — the opt-in external second opinion. Requests go directly from
-/// the phone to OpenAI with the user's own key; there is no server of ours
-/// in between. Called only after the per-scan consent sheet.
+/// the phone to the chosen provider with the user's own key; there is no
+/// server of ours in between. Called only after the per-scan consent sheet,
+/// which always names the provider that will receive the photo.
 enum ExternalAIClient {
     struct ProvenanceFinding {
         var c2paDetected: Bool
@@ -29,7 +30,9 @@ enum ExternalAIClient {
         }
     }
 
-    private static let baseURL = URL(string: "https://api.openai.com/v1")!
+    private static let openAIBaseURL = URL(string: "https://api.openai.com/v1")!
+    private static let anthropicBaseURL = URL(string: "https://api.anthropic.com/v1")!
+    private static let googleBaseURL = URL(string: "https://generativelanguage.googleapis.com/v1beta")!
 
     /// §15 privacy rule: what leaves the phone carries no location or
     /// editing metadata. Re-encoding into a fresh JPEG drops every EXIF/GPS
@@ -42,13 +45,14 @@ enum ExternalAIClient {
 
     /// Official verification of OpenAI-issued provenance signals
     /// (Content Credentials + SynthID watermark) for the uploaded image.
+    /// OpenAI is the only provider that offers this.
     static func provenanceCheck(
         imageData: Data,
         apiKey: String,
         session: URLSession = .shared
     ) async throws -> ProvenanceFinding {
         let boundary = "NOFILTER-\(UUID().uuidString)"
-        var request = URLRequest(url: baseURL.appendingPathComponent("content_provenance_checks"))
+        var request = URLRequest(url: openAIBaseURL.appendingPathComponent("content_provenance_checks"))
         request.httpMethod = "POST"
         request.timeoutInterval = 60
         request.setValue("Bearer \(apiKey)", forHTTPHeaderField: "Authorization")
@@ -88,35 +92,63 @@ enum ExternalAIClient {
     }
 
     /// A vision-model read of the photo, prompted with our detection
-    /// instruction. Presented as one more signal, never an oracle.
+    /// instruction. Presented as one more signal, never an oracle. Every
+    /// provider gets the same instruction and the same metadata-stripped
+    /// JPEG.
     static func visionAnalysis(
+        provider: AIProvider,
         imageData: Data,
         apiKey: String,
         replyLanguageName: String,
         session: URLSession = .shared
     ) async throws -> String {
-        var request = URLRequest(url: baseURL.appendingPathComponent("chat/completions"))
-        request.httpMethod = "POST"
-        request.timeoutInterval = 60
-        request.setValue("Bearer \(apiKey)", forHTTPHeaderField: "Authorization")
-        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        switch provider {
+        case .openai:
+            return try await openAIVision(
+                imageData: imageData, apiKey: apiKey,
+                replyLanguageName: replyLanguageName, session: session)
+        case .anthropic:
+            return try await anthropicVision(
+                imageData: imageData, apiKey: apiKey,
+                replyLanguageName: replyLanguageName, session: session)
+        case .google:
+            return try await googleVision(
+                imageData: imageData, apiKey: apiKey,
+                replyLanguageName: replyLanguageName, session: session)
+        }
+    }
 
-        let dataURL = "data:image/jpeg;base64,\(imageData.base64EncodedString())"
-        let instruction = """
+    private static func detectionInstruction(replyLanguageName: String) -> String {
+        """
         You are helping a photo-verification app give users one honest signal about a photo. \
         Look at the photo and reply in \(replyLanguageName) with: (1) one short sentence saying \
         whether you see signs it was AI-generated and what they are, (2) a final line exactly in \
         the form "Confidence: low", "Confidence: medium" or "Confidence: high". \
         Never claim certainty or proof either way.
         """
+    }
+
+    private static func openAIVision(
+        imageData: Data,
+        apiKey: String,
+        replyLanguageName: String,
+        session: URLSession
+    ) async throws -> String {
+        var request = URLRequest(url: openAIBaseURL.appendingPathComponent("chat/completions"))
+        request.httpMethod = "POST"
+        request.timeoutInterval = 60
+        request.setValue("Bearer \(apiKey)", forHTTPHeaderField: "Authorization")
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+
+        let dataURL = "data:image/jpeg;base64,\(imageData.base64EncodedString())"
         let payload: [String: Any] = [
-            "model": "gpt-4o-mini",
+            "model": AIProvider.openai.visionModel,
             "max_tokens": 200,
             "messages": [
                 [
                     "role": "user",
                     "content": [
-                        ["type": "text", "text": instruction],
+                        ["type": "text", "text": detectionInstruction(replyLanguageName: replyLanguageName)],
                         ["type": "image_url", "image_url": ["url": dataURL]],
                     ],
                 ]
@@ -124,7 +156,7 @@ enum ExternalAIClient {
         ]
         request.httpBody = try JSONSerialization.data(withJSONObject: payload)
 
-        let (data, response) = try await send(request, session: session)
+        let (data, _) = try await send(request, session: session)
         struct Envelope: Decodable {
             struct Choice: Decodable {
                 struct Message: Decodable { let content: String? }
@@ -135,9 +167,103 @@ enum ExternalAIClient {
         guard let envelope = try? JSONDecoder().decode(Envelope.self, from: data),
               let content = envelope.choices.first?.message.content, !content.isEmpty
         else {
-            throw ExternalError.serverError((response as? HTTPURLResponse)?.statusCode ?? 0)
+            throw ExternalError.serverError(0)
         }
         return content.trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
+    private static func anthropicVision(
+        imageData: Data,
+        apiKey: String,
+        replyLanguageName: String,
+        session: URLSession
+    ) async throws -> String {
+        var request = URLRequest(url: anthropicBaseURL.appendingPathComponent("messages"))
+        request.httpMethod = "POST"
+        request.timeoutInterval = 60
+        request.setValue(apiKey, forHTTPHeaderField: "x-api-key")
+        request.setValue("2023-06-01", forHTTPHeaderField: "anthropic-version")
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+
+        let payload: [String: Any] = [
+            "model": AIProvider.anthropic.visionModel,
+            "max_tokens": 200,
+            "messages": [
+                [
+                    "role": "user",
+                    "content": [
+                        ["type": "image", "source": [
+                            "type": "base64",
+                            "media_type": "image/jpeg",
+                            "data": imageData.base64EncodedString(),
+                        ]],
+                        ["type": "text", "text": detectionInstruction(replyLanguageName: replyLanguageName)],
+                    ],
+                ]
+            ],
+        ]
+        request.httpBody = try JSONSerialization.data(withJSONObject: payload)
+
+        let (data, _) = try await send(request, session: session)
+        struct Envelope: Decodable {
+            struct Block: Decodable { let type: String?; let text: String? }
+            let content: [Block]?
+        }
+        guard let envelope = try? JSONDecoder().decode(Envelope.self, from: data) else {
+            throw ExternalError.serverError(0)
+        }
+        let text = envelope.content?
+            .filter { $0.type == "text" || $0.text != nil }
+            .compactMap { $0.text }
+            .joined(separator: "\n")
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+        guard let text, !text.isEmpty else {
+            throw ExternalError.serverError(0)
+        }
+        return text
+    }
+
+    private static func googleVision(
+        imageData: Data,
+        apiKey: String,
+        replyLanguageName: String,
+        session: URLSession
+    ) async throws -> String {
+        var request = URLRequest(url: googleBaseURL
+            .appendingPathComponent("models/\(AIProvider.google.visionModel):generateContent"))
+        request.httpMethod = "POST"
+        request.timeoutInterval = 60
+        request.setValue(apiKey, forHTTPHeaderField: "x-goog-api-key")
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+
+        let payload: [String: Any] = [
+            "contents": [[
+                "parts": [
+                    ["text": detectionInstruction(replyLanguageName: replyLanguageName)],
+                    ["inline_data": ["mime_type": "image/jpeg", "data": imageData.base64EncodedString()]],
+                ]
+            ]]
+        ]
+        request.httpBody = try JSONSerialization.data(withJSONObject: payload)
+
+        let (data, _) = try await send(request, session: session)
+        struct Envelope: Decodable {
+            struct Part: Decodable { let text: String? }
+            struct Content: Decodable { let parts: [Part]? }
+            struct Candidate: Decodable { let content: Content? }
+            let candidates: [Candidate]?
+        }
+        guard let envelope = try? JSONDecoder().decode(Envelope.self, from: data) else {
+            throw ExternalError.serverError(0)
+        }
+        let text = envelope.candidates?.first?.content?.parts?
+            .compactMap { $0.text }
+            .joined(separator: "\n")
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+        guard let text, !text.isEmpty else {
+            throw ExternalError.serverError(0)
+        }
+        return text
     }
 
     private static func send(
@@ -163,6 +289,16 @@ enum ExternalAIClient {
             throw ExternalError.noAccess
         case 429:
             throw ExternalError.rateLimited
+        case 403:
+            // Google reports an invalid or restricted key as 403.
+            throw ExternalError.badKey
+        case 400:
+            // Google reports an invalid API key as 400 with a message.
+            if let text = String(data: data, encoding: .utf8),
+               text.lowercased().contains("api key") {
+                throw ExternalError.badKey
+            }
+            throw ExternalError.serverError(status)
         default:
             throw ExternalError.serverError(status)
         }

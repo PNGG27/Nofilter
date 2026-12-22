@@ -51,8 +51,8 @@ struct ReportView: View {
         }
         .sheet(isPresented: $showsConsentSheet) {
             if let scan, let image = model.photo(for: scan) {
-                ConsentSheetView(image: image) {
-                    Task { await model.runExternalCheck(for: scan) }
+                ConsentSheetView(image: image, providers: model.configuredProviders) { provider in
+                    Task { await model.runExternalCheck(for: scan, provider: provider) }
                 }
                 .presentationDetents([.medium, .large])
             }
@@ -165,9 +165,16 @@ struct ReportView: View {
                 VisualRow(visual: scan.report?.visual, isAnalyzing: scan.report == nil)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(12)
-                if model.hasAPIKey {
+                if !model.configuredProviders.isEmpty {
                     Divider().padding(.leading, 12)
-                    ExternalRow(external: scan.report?.external, onAsk: { showsConsentSheet = true })
+                    ExternalRow(
+                        live: scan.report?.external,
+                        results: scan.report?.externalResults ?? [],
+                        buttonProvider: model.configuredProviders.count == 1 ? model.configuredProviders[0] : nil,
+                        onAsk: { _ in
+                            showsConsentSheet = true
+                        }
+                    )
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .padding(12)
                 }
@@ -266,45 +273,43 @@ private struct VisualRow: View {
 }
 
 private struct ExternalRow: View {
-    let external: ExternalSignal?
-    let onAsk: () -> Void
+    /// Live state of the latest attempt (running/failed), nil when idle.
+    let live: ExternalSignal?
+    /// Completed per-provider answers, each its own sub-entry.
+    let results: [ExternalSignal]
+    /// Set when exactly one provider has a key: the button names it.
+    let buttonProvider: AIProvider?
+    let onAsk: (AIProvider) -> Void
 
     var body: some View {
-        switch external?.status {
-        case .running:
-            VStack(alignment: .leading, spacing: 4) {
-                Text("report.external.rowName")
-                    .font(.subheadline.weight(.semibold))
-                HStack(spacing: 8) {
-                    ProgressView()
-                    Text("report.external.running").foregroundStyle(.secondary)
-                }
+        VStack(alignment: .leading, spacing: 8) {
+            Text("report.external.rowName")
+                .font(.subheadline.weight(.semibold))
+            ForEach(Array(results.enumerated()), id: \.offset) { _, result in
+                resultEntry(result)
             }
-        case .completed:
-            VStack(alignment: .leading, spacing: 4) {
-                Text("report.external.rowName")
-                    .font(.subheadline.weight(.semibold))
-                Text(external?.summary ?? "")
-                    .font(.body)
-                if let word = external?.confidenceWord {
-                    Text("report.external.providerConfidence \(word)")
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
-                }
-                Text("report.external.notOracle")
-                    .font(.footnote)
+            stateArea
+        }
+    }
+
+    @ViewBuilder private var stateArea: some View {
+        switch live?.status {
+        case .running:
+            HStack(spacing: 8) {
+                ProgressView()
+                Text("report.external.runningProvider \(live?.provider?.displayName ?? \"\")")
                     .foregroundStyle(.secondary)
             }
         case .failed:
             VStack(alignment: .leading, spacing: 8) {
-                Text("report.external.rowName")
-                    .font(.subheadline.weight(.semibold))
                 Text("report.external.error")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                 HStack(spacing: 12) {
-                    Button("report.external.retry") { onAsk() }
-                        .buttonStyle(.bordered)
+                    Button("report.external.retry") {
+                        onAsk(live?.provider ?? .openai)
+                    }
+                    .buttonStyle(.bordered)
                     NavigationLink {
                         SettingsView()
                     } label: {
@@ -313,22 +318,48 @@ private struct ExternalRow: View {
                     .buttonStyle(.bordered)
                 }
             }
-        case nil:
-            VStack(alignment: .leading, spacing: 4) {
-                Text("report.external.rowName")
-                    .font(.subheadline.weight(.semibold))
-                Button(action: onAsk) {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text("report.external.ask")
-                            .font(.body)
-                            .foregroundStyle(.primary)
-                        Text("report.external.ask.subline")
-                            .font(.footnote)
-                            .foregroundStyle(.secondary)
-                    }
+        default:
+            askButton
+        }
+    }
+
+    @ViewBuilder private var askButton: some View {
+        Button {
+            onAsk(buttonProvider ?? .openai)
+        } label: {
+            VStack(alignment: .leading, spacing: 2) {
+                if let buttonProvider {
+                    Text("report.external.askProvider \(buttonProvider.displayName)")
+                        .font(.body)
+                        .foregroundStyle(.primary)
+                } else {
+                    Text("report.external.ask")
+                        .font(.body)
+                        .foregroundStyle(.primary)
                 }
-                .buttonStyle(.plain)
+                Text("report.external.ask.subline")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
             }
+        }
+        .buttonStyle(.plain)
+    }
+
+    private func resultEntry(_ result: ExternalSignal) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(verbatim: result.provider?.displayName ?? String(localized: "report.external.rowName"))
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(.secondary)
+            Text(result.summary ?? "")
+                .font(.body)
+            if let word = result.confidenceWord {
+                Text("report.external.providerConfidence \(word)")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
+            Text("report.external.notOracle")
+                .font(.footnote)
+                .foregroundStyle(.secondary)
         }
     }
 }

@@ -33,28 +33,32 @@ enum AnalysisEngine {
             failureText: nil
         )
 
-        let verdict = combinedVerdict(origin: origin, visual: visual, external: nil).verdict
-        return ScanReport(origin: origin, visual: visual, external: nil, verdict: verdict)
+        let verdict = combinedVerdict(origin: origin, visual: visual, externals: []).verdict
+        return ScanReport(origin: origin, visual: visual, external: nil, externalResults: [], verdict: verdict)
     }
 
-    /// The combined reading after any external result arrives.
+    /// The combined reading after any external results arrive. Only OFFICIAL
+    /// provenance evidence (which only the provider offering an official
+    /// check can produce) may move the verdict; vision opinions are
+    /// row-level signals and never override the citable origin.
     static func combinedVerdict(
         origin: OriginSignal,
         visual: VisualSignal,
-        external: ExternalSignal?
+        externals: [ExternalSignal]
     ) -> (verdict: Verdict, confidence: ConfidenceLevel) {
         // 1. On-device provenance is citable and wins outright.
         if origin.kind == .contentCredentials, let tool = origin.toolName {
             return (.provenanceFound(tool: tool), .high)
         }
-        // 2. Official external verification of OpenAI provenance is
-        // provenance-grade too (it validated the issuer).
-        if let external, external.status == .completed,
-           external.officialC2PADetected == true, let model = external.officialC2PAModel {
+        let completed = externals.filter { $0.status == .completed }
+        // 2. Official external verification of provenance is provenance-grade
+        // too (it validated the issuer).
+        if let official = completed.first(where: { $0.officialC2PADetected == true }),
+           let model = official.officialC2PAModel {
             return (.provenanceFound(tool: model), .high)
         }
         // 3. An officially detected SynthID watermark is strong evidence.
-        if let external, external.status == .completed, external.officialSynthIDDetection == true {
+        if completed.contains(where: { $0.officialSynthIDDetection == true }) {
             return (.strongAISignals, .high)
         }
         // 4. Otherwise the visual estimate sets the band and the confidence.

@@ -1,13 +1,13 @@
 import Foundation
 import Security
 
-/// Stores the user's external-AI API key in the iOS Keychain. It intentionally
-/// has no UserDefaults fallback — a credential never belongs in preferences.
+/// Stores the user's external-AI API keys in the iOS Keychain, one per
+/// provider. It intentionally has no UserDefaults fallback — a credential
+/// never belongs in preferences.
 enum KeychainStore {
     private static let service = "com.nofilter.app"
-    private static let account = "openai-api-key"
 
-    static func save(_ key: String) throws {
+    static func save(_ key: String, account: String) throws {
         guard !key.isEmpty else { return }
         let data = Data(key.utf8)
         let query: [CFString: Any] = [
@@ -29,7 +29,7 @@ enum KeychainStore {
         }
     }
 
-    static func read() -> String? {
+    static func read(account: String) -> String? {
         let query: [CFString: Any] = [
             kSecClass: kSecClassGenericPassword,
             kSecAttrService: service,
@@ -47,7 +47,7 @@ enum KeychainStore {
         return key
     }
 
-    static func delete() {
+    static func delete(account: String) {
         let query: [CFString: Any] = [
             kSecClass: kSecClassGenericPassword,
             kSecAttrService: service,
