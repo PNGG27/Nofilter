@@ -117,6 +117,9 @@ struct ExternalSignal: Codable, Equatable, Hashable {
     var status: Status
     /// Which provider produced (or is producing) this signal.
     var provider: AIProvider?
+    /// The name shown when it ran. Kept because the custom provider's
+    /// address can change later; nil in older records.
+    var providerName: String?
     /// One-line result from the provider, in the provider's own terms.
     var summary: String?
     /// Provider-side confidence wording, when the provider gives one.
@@ -149,6 +152,8 @@ struct ExternalSignal: Codable, Equatable, Hashable {
         self.officialC2PAModel = officialC2PAModel
         self.officialSynthIDDetection = officialSynthIDDetection
     }
+
+    var shownProviderName: String? { providerName ?? provider?.displayName }
 }
 
 enum Verdict: Codable, Equatable, Hashable {

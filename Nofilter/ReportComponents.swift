@@ -201,6 +201,14 @@ struct ConsentSheetView: View {
         _selection = State(initialValue: providers.first ?? .openai)
     }
 
+    private var providerPicker: some View {
+        Picker("settings.provider.label", selection: $selection) {
+            ForEach(providers) { provider in
+                Text(verbatim: provider.displayName).tag(provider)
+            }
+        }
+    }
+
     var body: some View {
         VStack(spacing: 16) {
             Image(uiImage: image)
@@ -210,12 +218,12 @@ struct ConsentSheetView: View {
                 .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
                 .accessibilityHidden(true)
             if providers.count > 1 {
-                Picker("settings.provider.label", selection: $selection) {
-                    ForEach(providers) { provider in
-                        Text(verbatim: provider.displayName).tag(provider)
-                    }
+                // Segments get unreadable past three names.
+                if providers.count <= 3 {
+                    providerPicker.pickerStyle(.segmented)
+                } else {
+                    providerPicker.pickerStyle(.menu)
                 }
-                .pickerStyle(.segmented)
             }
             Text("consent.headline \(selection.displayName)")
                 .font(.headline)

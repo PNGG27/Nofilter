@@ -32,6 +32,8 @@ final class AppModel {
     private func refreshConfiguredProviders() {
         configuredProviders = AIProvider.allCases.filter {
             KeychainStore.read(account: $0.keychainAccount) != nil
+                && ProviderPreferences.model(for: $0) != nil
+                && ($0 != .custom || ProviderPreferences.customBaseURL() != nil)
         }
     }
 
@@ -41,8 +43,8 @@ final class AppModel {
     /// scan, and starts the on-device analysis. Returns the created record.
     @discardableResult
     func importPhoto(data: Data, source: ScanSource) throws -> ScanRecord {
-        let image = UIImage(data: data)
-        let record = try store.createScan(image: image ?? UIImage(), source: source)
+        guard let image = UIImage(data: data) else { throw ScanStoreError.couldNotEncodeImage }
+        let record = try store.createScan(image: image, source: source)
 
         // Provenance must be read from the ORIGINAL data: re-encoding for
         // storage would strip the very signal we look for.
@@ -106,7 +108,24 @@ final class AppModel {
     // MARK: - External second opinion
 
     func saveAPIKey(_ key: String, for provider: AIProvider) throws {
-        try KeychainStore.save(key, account: provider.keychainAccount)
+        try KeychainStore.save(
+            key.trimmingCharacters(in: .whitespacesAndNewlines), account: provider.keychainAccount)
+        refreshConfiguredProviders()
+    }
+
+    func saveModel(_ name: String, for provider: AIProvider) {
+        ProviderPreferences.setModel(name, for: provider)
+        refreshConfiguredProviders()
+    }
+
+    /// A key belongs to the service it was typed for: pointing the custom
+    /// provider at another host forgets the old key instead of sending it
+    /// there.
+    func saveCustomBaseURL(_ url: URL) {
+        if ProviderPreferences.customBaseURL()?.host() != url.host() {
+            KeychainStore.delete(account: AIProvider.custom.keychainAccount)
+        }
+        ProviderPreferences.setCustomBaseURL(url)
         refreshConfiguredProviders()
     }
 
@@ -125,7 +144,8 @@ final class AppModel {
               var report = current.report
         else { return }
 
-        let running = ExternalSignal(status: .running, provider: provider)
+        var running = ExternalSignal(status: .running, provider: provider)
+        running.providerName = provider.displayName
         report.external = running
         current.report = report
         upsert(current)
@@ -252,6 +272,8 @@ final class AppModel {
         guard var record = scans.first(where: { $0.id == recordID }),
               var report = record.report
         else { return }
+        var signal = signal
+        signal.providerName = report.external?.providerName
         if signal.status == .completed {
             // Completed answers accumulate as per-provider sub-entries.
             report.externalResults.append(signal)

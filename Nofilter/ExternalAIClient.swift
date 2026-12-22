@@ -15,6 +15,7 @@ enum ExternalAIClient {
     enum ExternalError: LocalizedError {
         case badKey
         case noAccess
+        case modelNotFound
         case rateLimited
         case serverError(Int)
         case network(String)
@@ -23,6 +24,7 @@ enum ExternalAIClient {
             switch self {
             case .badKey: return "externalError.badKey"
             case .noAccess: return "externalError.noAccess"
+            case .modelNotFound: return "externalError.modelNotFound"
             case .rateLimited: return "externalError.rateLimited"
             case .serverError: return "externalError.server"
             case .network: return "externalError.network"
@@ -102,19 +104,48 @@ enum ExternalAIClient {
         replyLanguageName: String,
         session: URLSession = .shared
     ) async throws -> String {
+        guard let model = ProviderPreferences.model(for: provider) else {
+            throw ExternalError.modelNotFound
+        }
+        do {
+            switch provider {
+            case .anthropic:
+                return try await anthropicVision(
+                    model: model, imageData: imageData, apiKey: apiKey,
+                    replyLanguageName: replyLanguageName, session: session)
+            case .google:
+                return try await googleVision(
+                    model: model, imageData: imageData, apiKey: apiKey,
+                    replyLanguageName: replyLanguageName, session: session)
+            case .openai, .xai, .mistral, .openrouter, .custom:
+                guard let baseURL = chatCompletionsBaseURL(for: provider) else {
+                    throw ExternalError.modelNotFound
+                }
+                let request = try chatCompletionsRequest(
+                    baseURL: baseURL,
+                    model: model,
+                    // Current OpenAI models reject the older `max_tokens`;
+                    // compatible services still expect it.
+                    tokenLimitField: provider == .openai ? "max_completion_tokens" : "max_tokens",
+                    imageData: imageData,
+                    apiKey: apiKey,
+                    replyLanguageName: replyLanguageName)
+                return try await chatCompletionsVision(request, session: session)
+            }
+        } catch ExternalError.noAccess {
+            // A 404 here means the model name (or custom address) is wrong.
+            throw ExternalError.modelNotFound
+        }
+    }
+
+    static func chatCompletionsBaseURL(for provider: AIProvider) -> URL? {
         switch provider {
-        case .openai:
-            return try await openAIVision(
-                imageData: imageData, apiKey: apiKey,
-                replyLanguageName: replyLanguageName, session: session)
-        case .anthropic:
-            return try await anthropicVision(
-                imageData: imageData, apiKey: apiKey,
-                replyLanguageName: replyLanguageName, session: session)
-        case .google:
-            return try await googleVision(
-                imageData: imageData, apiKey: apiKey,
-                replyLanguageName: replyLanguageName, session: session)
+        case .openai: openAIBaseURL
+        case .xai: URL(string: "https://api.x.ai/v1")
+        case .mistral: URL(string: "https://api.mistral.ai/v1")
+        case .openrouter: URL(string: "https://openrouter.ai/api/v1")
+        case .custom: ProviderPreferences.customBaseURL()
+        case .anthropic, .google: nil
         }
     }
 
@@ -128,13 +159,17 @@ enum ExternalAIClient {
         """
     }
 
-    private static func openAIVision(
+    /// The chat-completions format OpenAI defined and most other services
+    /// accept (Grok, Mistral, OpenRouter, custom addresses).
+    static func chatCompletionsRequest(
+        baseURL: URL,
+        model: String,
+        tokenLimitField: String,
         imageData: Data,
         apiKey: String,
-        replyLanguageName: String,
-        session: URLSession
-    ) async throws -> String {
-        var request = URLRequest(url: openAIBaseURL.appendingPathComponent("chat/completions"))
+        replyLanguageName: String
+    ) throws -> URLRequest {
+        var request = URLRequest(url: baseURL.appendingPathComponent("chat/completions"))
         request.httpMethod = "POST"
         request.timeoutInterval = 60
         request.setValue("Bearer \(apiKey)", forHTTPHeaderField: "Authorization")
@@ -142,8 +177,9 @@ enum ExternalAIClient {
 
         let dataURL = "data:image/jpeg;base64,\(imageData.base64EncodedString())"
         let payload: [String: Any] = [
-            "model": AIProvider.openai.visionModel,
-            "max_tokens": 200,
+            "model": model,
+            // Reasoning models spend part of this before they answer.
+            tokenLimitField: 2048,
             "messages": [
                 [
                     "role": "user",
@@ -155,7 +191,13 @@ enum ExternalAIClient {
             ],
         ]
         request.httpBody = try JSONSerialization.data(withJSONObject: payload)
+        return request
+    }
 
+    private static func chatCompletionsVision(
+        _ request: URLRequest,
+        session: URLSession
+    ) async throws -> String {
         let (data, _) = try await send(request, session: session)
         struct Envelope: Decodable {
             struct Choice: Decodable {
@@ -165,14 +207,17 @@ enum ExternalAIClient {
             let choices: [Choice]
         }
         guard let envelope = try? JSONDecoder().decode(Envelope.self, from: data),
-              let content = envelope.choices.first?.message.content, !content.isEmpty
+              let content = envelope.choices.first?.message.content?
+                  .trimmingCharacters(in: .whitespacesAndNewlines),
+              !content.isEmpty
         else {
             throw ExternalError.serverError(0)
         }
-        return content.trimmingCharacters(in: .whitespacesAndNewlines)
+        return content
     }
 
     private static func anthropicVision(
+        model: String,
         imageData: Data,
         apiKey: String,
         replyLanguageName: String,
@@ -186,8 +231,8 @@ enum ExternalAIClient {
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
 
         let payload: [String: Any] = [
-            "model": AIProvider.anthropic.visionModel,
-            "max_tokens": 200,
+            "model": model,
+            "max_tokens": 1024,
             "messages": [
                 [
                     "role": "user",
@@ -224,13 +269,14 @@ enum ExternalAIClient {
     }
 
     private static func googleVision(
+        model: String,
         imageData: Data,
         apiKey: String,
         replyLanguageName: String,
         session: URLSession
     ) async throws -> String {
         var request = URLRequest(url: googleBaseURL
-            .appendingPathComponent("models/\(AIProvider.google.visionModel):generateContent"))
+            .appendingPathComponent("models/\(model):generateContent"))
         request.httpMethod = "POST"
         request.timeoutInterval = 60
         request.setValue(apiKey, forHTTPHeaderField: "x-goog-api-key")
