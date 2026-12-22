@@ -82,7 +82,8 @@ enum ConfidenceCopy {
     static func level(for report: ScanReport?) -> ConfidenceLevel {
         guard let report else { return .low }
         return AnalysisEngine.combinedVerdict(
-            origin: report.origin, visual: report.visual, external: report.external
+            origin: report.origin, visual: report.visual,
+            externals: [report.external].compactMap { $0 } + report.externalResults
         ).confidence
     }
 
