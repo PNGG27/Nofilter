@@ -1,5 +1,6 @@
 import SwiftUI
 import PhotosUI
+import UniformTypeIdentifiers
 
 /// Scan home: camera-first + button, library circle, gallery grid.
 struct ScanHomeView: View {
@@ -7,6 +8,7 @@ struct ScanHomeView: View {
     @State private var path: [ScanRecord] = []
     @State private var showsCamera = false
     @State private var pickedItem: PhotosPickerItem?
+    @State private var showsFileImporter = false
     @State private var importError = false
 
     var body: some View {
@@ -54,6 +56,19 @@ struct ScanHomeView: View {
                         importError = true
                     }
                     pickedItem = nil
+                }
+            }
+            .fileImporter(isPresented: $showsFileImporter, allowedContentTypes: [.image]) { result in
+                guard case .success(let url) = result else {
+                    importError = true
+                    return
+                }
+                Task {
+                    if let data = await Self.readPickedFile(url) {
+                        importData(data, source: .library)
+                    } else {
+                        importError = true
+                    }
                 }
             }
             .alert("home.importFailed.title", isPresented: $importError) {
@@ -115,6 +130,17 @@ struct ScanHomeView: View {
         HStack(spacing: 16) {
             Spacer()
             Button {
+                showsFileImporter = true
+            } label: {
+                Image(systemName: "folder")
+                    .font(.system(size: 17))
+                    .foregroundStyle(.secondary)
+                    .frame(width: 44, height: 44)
+                    .background(Color(.systemGray5), in: Circle())
+            }
+            .accessibilityLabel(Text("home.pickFromFiles"))
+
+            Button {
                 showsCamera = true
             } label: {
                 Image(systemName: "plus")
@@ -156,6 +182,16 @@ struct ScanHomeView: View {
         .padding(.bottom, 4)
     }
     #endif
+
+    /// Reads the original bytes of a file picked in Files (iCloud Drive,
+    /// Downloads…) off the main thread, so its Content Credentials survive.
+    private static func readPickedFile(_ url: URL) async -> Data? {
+        await Task.detached {
+            let scoped = url.startAccessingSecurityScopedResource()
+            defer { if scoped { url.stopAccessingSecurityScopedResource() } }
+            return try? Data(contentsOf: url)
+        }.value
+    }
 
     private func importData(_ data: Data, source: ScanSource) {
         do {

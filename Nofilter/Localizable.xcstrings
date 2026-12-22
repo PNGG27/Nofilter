@@ -374,13 +374,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Photograph a poster or pick a photo from your library. The analysis happens on your phone: your photo never leaves it."
+            "value" : "Photograph a poster, or pick a photo from your library or your files. The analysis happens on your phone: your photo never leaves it."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fotografía un cartel o elige una foto de la biblioteca. El análisis se hace dentro de tu teléfono: tu foto no sale de él."
+            "value" : "Fotografía un cartel, o elige una foto de la biblioteca o de tus archivos. El análisis se hace dentro de tu teléfono: tu foto no sale de él."
           }
         }
       }
@@ -1613,6 +1613,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cierra y abre la app para aplicarlo del todo."
+          }
+        }
+      }
+    },
+    "home.pickFromFiles" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Attach a photo from Files"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adjuntar una foto desde Archivos"
           }
         }
       }
