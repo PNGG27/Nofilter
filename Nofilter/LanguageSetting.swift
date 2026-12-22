@@ -1,7 +1,9 @@
 import Foundation
 
 /// In-app language choice (1.0): system, English, or Spanish. Stored as a
-/// standard local preference; never leaves the device.
+/// standard local preference (plus the system's own per-app language
+/// override) and applied on the next launch — everything switches together,
+/// never a half-applied state. Never leaves the device.
 enum AppLanguage: String, CaseIterable, Identifiable {
     case system
     case en
@@ -9,47 +11,43 @@ enum AppLanguage: String, CaseIterable, Identifiable {
 
     var id: String { rawValue }
 
-    /// The locale the UI resolves against, or nil to follow the system.
-    var locale: Locale? {
+    var appleLanguagesValue: [String]? {
         switch self {
         case .system: nil
-        case .en: Locale(identifier: "en")
-        case .es: Locale(identifier: "es")
+        case .en: ["en"]
+        case .es: ["es"]
         }
     }
 }
 
-/// Resolution for the language picker: strings resolve against the chosen
-/// language's lproj bundle, so the change applies immediately without a
-/// restart. SwiftUI views additionally receive the matching locale.
 enum LanguageSetting {
     static let defaultsKey = "appLanguage"
+    private static let appleLanguagesKey = "AppleLanguages"
 
+    /// The chosen language as stored (what the picker shows).
     static var stored: AppLanguage {
         AppLanguage(rawValue: UserDefaults.standard.string(forKey: defaultsKey) ?? "") ?? .system
     }
 
+    /// The language the app actually resolved with at launch.
+    static func markApplied() -> AppLanguage {
+        let current = stored
+        UserDefaults.standard.set(current.rawValue, forKey: appliedKey)
+        return current
+    }
+
+    static let appliedKey = "appLanguageApplied"
+
+    static var applied: AppLanguage {
+        AppLanguage(rawValue: UserDefaults.standard.string(forKey: appliedKey) ?? "") ?? .system
+    }
+
     static func save(_ language: AppLanguage) {
-        if language == .system {
-            UserDefaults.standard.removeObject(forKey: defaultsKey)
+        UserDefaults.standard.set(language.rawValue, forKey: defaultsKey)
+        if let value = language.appleLanguagesValue {
+            UserDefaults.standard.set(value, forKey: appleLanguagesKey)
         } else {
-            UserDefaults.standard.set(language.rawValue, forKey: defaultsKey)
+            UserDefaults.standard.removeObject(forKey: appleLanguagesKey)
         }
     }
-
-    /// The bundle UI strings resolve against: the chosen language's lproj,
-    /// or the main bundle when following the system.
-    static var bundle: Bundle {
-        guard let id = stored.locale?.identifier,
-              let path = Bundle.main.path(forResource: id, ofType: "lproj"),
-              let lproj = Bundle(path: path)
-        else { return .main }
-        return lproj
-    }
-}
-
-/// Localization helper: every UI string goes through here so the in-app
-/// language picker applies instantly, everywhere.
-func L(_ key: String.LocalizationValue) -> String {
-    String(localized: key, bundle: LanguageSetting.bundle)
 }

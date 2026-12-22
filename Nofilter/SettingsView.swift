@@ -21,6 +21,10 @@ struct SettingsView: View {
                 Text("settings.language.footer")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
+                if model.appLanguage != model.appliedLanguage {
+                    Text("settings.language.restart")
+                        .font(.footnote.weight(.semibold))
+                }
             }
             ForEach(AIProvider.allCases) { provider in
                 ProviderKeySection(provider: provider, model: model)
@@ -81,7 +85,7 @@ private struct ProviderKeySection: View {
                     savedNotice = true
                     keyError = nil
                 } catch {
-                    keyError = L( "settings.key.error")
+                    keyError = String(localized: "settings.key.error")
                 }
             }
             .disabled(keyInput.trimmingCharacters(in: .whitespaces).isEmpty)
@@ -117,9 +121,9 @@ private struct ProviderKeySection: View {
 
     private var providerDetail: String {
         switch provider {
-        case .openai: L( "settings.provider.openai.detail")
-        case .anthropic: L( "settings.provider.claude.detail")
-        case .google: L( "settings.provider.google.detail")
+        case .openai: String(localized: "settings.provider.openai.detail")
+        case .anthropic: String(localized: "settings.provider.claude.detail")
+        case .google: String(localized: "settings.provider.google.detail")
         }
     }
 }

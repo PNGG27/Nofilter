@@ -1600,6 +1600,22 @@
           }
         }
       }
+    },
+    "settings.language.restart" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close and reopen the app to apply it fully."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cierra y abre la app para aplicarlo del todo."
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

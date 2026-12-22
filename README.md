@@ -20,7 +20,7 @@ photo file and reports it honestly, in plain words.
 - **Gallery, history and sharing.** Every scan is kept on the device with its
   verdict, and reports can be shared as images.
 - **Spanish and English**, with an in-app language picker (Automatic follows
-  your iPhone).
+  your iPhone; a pick takes effect when the app restarts).
 
 ## What it does not promise
 
