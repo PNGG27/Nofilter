@@ -80,6 +80,16 @@ Necesitas un Mac con Xcode 16 o posterior y un iPhone con iOS 17 o posterior.
 Con un Apple ID gratuito, la app caduca a los 7 días más o menos. Pulsa **Run**
 otra vez para renovarla.
 
+### Código abierto
+
+Nofilter es open source, con licencia [MIT](LICENSE). Puedes usarlo, estudiar
+cómo funciona, modificarlo y compartirlo, siempre que conserves el aviso de
+copyright y la licencia.
+
+Queremos que sea abierto porque una app que opina sobre si una foto es real
+debe poder revisarse: cualquiera puede comprobar cómo llega a sus conclusiones
+y qué hace con tus fotos.
+
 ### Contribuir
 
 Las aportaciones son bienvenidas. Abre un *issue* para contar un fallo o una
@@ -165,6 +175,16 @@ You need a Mac with Xcode 16 or later and an iPhone with iOS 17 or later.
 
 With a free Apple ID, the app expires after about 7 days. Press **Run** again
 to renew it.
+
+### Open source
+
+Nofilter is open source under the [MIT](LICENSE) license. You can use it, study
+how it works, modify it and share it, as long as you keep the copyright and
+license notice.
+
+We want it to be open because an app that gives an opinion on whether a photo
+is real should be open to review: anyone can check how it reaches its
+conclusions and what it does with your photos.
 
 ### Contributing
 
