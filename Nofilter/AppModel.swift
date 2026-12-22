@@ -41,8 +41,8 @@ final class AppModel {
     /// scan, and starts the on-device analysis. Returns the created record.
     @discardableResult
     func importPhoto(data: Data, source: ScanSource) throws -> ScanRecord {
-        let image = UIImage(data: data)
-        let record = try store.createScan(image: image ?? UIImage(), source: source)
+        guard let image = UIImage(data: data) else { throw ScanStoreError.couldNotEncodeImage }
+        let record = try store.createScan(image: image, source: source)
 
         // Provenance must be read from the ORIGINAL data: re-encoding for
         // storage would strip the very signal we look for.
@@ -106,7 +106,8 @@ final class AppModel {
     // MARK: - External second opinion
 
     func saveAPIKey(_ key: String, for provider: AIProvider) throws {
-        try KeychainStore.save(key, account: provider.keychainAccount)
+        try KeychainStore.save(
+            key.trimmingCharacters(in: .whitespacesAndNewlines), account: provider.keychainAccount)
         refreshConfiguredProviders()
     }
 

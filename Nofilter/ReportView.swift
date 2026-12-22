@@ -302,7 +302,9 @@ private struct ExternalRow: View {
             }
         case .failed:
             VStack(alignment: .leading, spacing: 8) {
-                Text("report.external.error")
+                // errorText holds a string-catalog key such as
+                // "externalError.badKey", or an already localized sentence.
+                Text(LocalizedStringKey(live?.errorText ?? "report.external.error"))
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                 HStack(spacing: 12) {
