@@ -70,6 +70,8 @@ check reports it.
 [MIT](LICENSE) — Copyright (c) 2026 PNGG27.
 The [c2pa-swift](https://github.com/contentauth/c2pa-swift) dependency is
 Apache-2.0, Copyright the Content Authenticity Initiative contributors.
+The C2PA sample photo bundled for tests and the debug demo is the Content
+Authenticity Initiative's public sample image.
 
 ---
 
