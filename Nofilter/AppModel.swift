@@ -122,6 +122,20 @@ final class AppModel {
             return
         }
 
+        // §15 privacy rule: what leaves the phone carries no location or
+        // editing metadata. Re-encoding drops every EXIF/GPS tag; if the
+        // photo cannot be re-encoded, the check fails closed instead of
+        // sending original bytes.
+        guard let uploadData = ExternalAIClient.metadataStrippedJPEG(from: photoData) else {
+            finishExternal(current.id, signal: ExternalSignal(
+                status: .failed,
+                summary: nil, confidenceWord: nil,
+                errorText: String(localized: "externalError.network"),
+                officialC2PADetected: nil, officialC2PAModel: nil, officialSynthIDDetection: nil
+            ))
+            return
+        }
+
         let replyLanguageName = Locale.preferredLanguages.first.map { language in
             Locale.current.localizedString(forLanguageCode: Locale(identifier: language).language.languageCode?.identifier ?? "en") ?? "English"
         } ?? "English"
@@ -131,7 +145,7 @@ final class AppModel {
         var failure: ExternalAIClient.ExternalError?
 
         do {
-            finding = try await ExternalAIClient.provenanceCheck(imageData: photoData, apiKey: apiKey)
+            finding = try await ExternalAIClient.provenanceCheck(imageData: uploadData, apiKey: apiKey)
         } catch let error as ExternalAIClient.ExternalError {
             failure = error
         } catch {
@@ -143,7 +157,7 @@ final class AppModel {
         if failure == nil || finding != nil {
             do {
                 visionLine = try await ExternalAIClient.visionAnalysis(
-                    imageData: photoData,
+                    imageData: uploadData,
                     apiKey: apiKey,
                     replyLanguageName: replyLanguageName
                 )

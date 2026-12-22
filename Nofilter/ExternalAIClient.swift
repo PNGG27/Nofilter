@@ -1,4 +1,5 @@
 import Foundation
+import UIKit
 
 /// Layer 3 — the opt-in external second opinion. Requests go directly from
 /// the phone to OpenAI with the user's own key; there is no server of ours
@@ -30,6 +31,15 @@ enum ExternalAIClient {
 
     private static let baseURL = URL(string: "https://api.openai.com/v1")!
 
+    /// §15 privacy rule: what leaves the phone carries no location or
+    /// editing metadata. Re-encoding into a fresh JPEG drops every EXIF/GPS
+    /// tag of the source file. Returns nil when the data is not decodable,
+    /// so callers can fail closed instead of sending original bytes.
+    static func metadataStrippedJPEG(from imageData: Data) -> Data? {
+        guard let image = UIImage(data: imageData) else { return nil }
+        return image.jpegData(compressionQuality: 0.9)
+    }
+
     /// Official verification of OpenAI-issued provenance signals
     /// (Content Credentials + SynthID watermark) for the uploaded image.
     static func provenanceCheck(
@@ -37,7 +47,7 @@ enum ExternalAIClient {
         apiKey: String,
         session: URLSession = .shared
     ) async throws -> ProvenanceFinding {
-        let boundary = "SINFILTRO-\(UUID().uuidString)"
+        let boundary = "NOFILTER-\(UUID().uuidString)"
         var request = URLRequest(url: baseURL.appendingPathComponent("content_provenance_checks"))
         request.httpMethod = "POST"
         request.timeoutInterval = 60

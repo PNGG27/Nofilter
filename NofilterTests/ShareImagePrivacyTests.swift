@@ -28,6 +28,25 @@ final class ShareImagePrivacyTests: XCTestCase {
         }
     }
 
+    func testStrippedUploadCarriesNoMetadata() throws {
+        let tagged = try Self.makeJPEGWithGPS()
+
+        let upload = try XCTUnwrap(
+            ExternalAIClient.metadataStrippedJPEG(from: tagged),
+            "a decodable photo should re-encode"
+        )
+        XCTAssertNil(Self.gpsDictionary(of: upload), "upload must not carry GPS")
+        XCTAssertNil(Self.exifDictionary(of: upload), "upload must not carry EXIF")
+        XCTAssertNotNil(UIImage(data: upload), "stripped upload must still decode")
+    }
+
+    func testStrippedUploadFailsClosedOnGarbage() {
+        XCTAssertNil(
+            ExternalAIClient.metadataStrippedJPEG(from: Data("not an image".utf8)),
+            "undecodable data must not upload as-is"
+        )
+    }
+
     // MARK: helpers
 
     private static func makeJPEGWithGPS() throws -> Data {
