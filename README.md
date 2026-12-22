@@ -16,9 +16,7 @@ photo file and reports it honestly, in plain words.
   and compression patterns. This is a first version: it can raise or lower
   suspicion, but it is not a neural detector.
 - **External second opinion (optional, your key).** You can paste your own
-  OpenAI API key and ask for an official Content Provenance check, including
-  SynthID detection. It runs only after you consent, once per scan, and the
-  photo goes to `api.openai.com` and nowhere else.
+ Providers key and ask for an official Content Provenance check, including
 - **Gallery, history and sharing.** Every scan is kept on the device with its
   verdict, and reports can be shared as images. Spanish and English included.
 
