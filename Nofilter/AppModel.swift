@@ -14,6 +14,12 @@ final class AppModel {
     /// consent sheet, never in Settings.
     private(set) var configuredProviders: [AIProvider] = []
 
+    /// In-app language choice (§11-quater). Persisted locally; the root
+    /// view and string resolution follow it immediately.
+    var appLanguage: AppLanguage = LanguageSetting.stored {
+        didSet { LanguageSetting.save(appLanguage) }
+    }
+
     init(store: ScanStore = ScanStore()) {
         self.store = store
         scans = store.loadAll()
@@ -71,7 +77,7 @@ final class AppModel {
         upsert(record)
         try? store.persist(record)
 
-        let announcement = String(localized: "accessibility.analysisComplete \(VerdictCopy.headline(for: report.verdict)) \(ConfidenceCopy.word(ConfidenceCopy.level(for: report)))")
+        let announcement = L( "accessibility.analysisComplete \(VerdictCopy.headline(for: report.verdict)) \(ConfidenceCopy.word(ConfidenceCopy.level(for: report)))")
         UIAccessibility.post(notification: .announcement, argument: announcement)
     }
 
@@ -125,7 +131,7 @@ final class AppModel {
             finishExternal(current.id, signal: ExternalSignal(
                 status: .failed,
                 provider: provider,
-                errorText: String(localized: "externalError.network")
+                errorText: L( "externalError.network")
             ))
             return
         }
@@ -138,7 +144,7 @@ final class AppModel {
             finishExternal(current.id, signal: ExternalSignal(
                 status: .failed,
                 provider: provider,
-                errorText: String(localized: "externalError.network")
+                errorText: L( "externalError.network")
             ))
             return
         }
@@ -225,7 +231,7 @@ final class AppModel {
             finishExternal(current.id, signal: ExternalSignal(
                 status: .completed,
                 provider: provider,
-                summary: String(localized: String.LocalizationValue(summaryKey)),
+                summary: L( String.LocalizationValue(summaryKey)),
                 officialC2PADetected: finding.c2paDetected,
                 officialC2PAModel: finding.c2paModel,
                 officialSynthIDDetection: synthID
@@ -263,7 +269,7 @@ final class AppModel {
     private static func confidenceWord(fromVisionLine line: String) -> String? {
         for level in ["high", "medium", "low"] {
             if line.lowercased().contains("confidence: \(level)") {
-                return String(localized: String.LocalizationValue("confidence.\(level)"))
+                return L( String.LocalizationValue("confidence.\(level)"))
             }
         }
         return nil

@@ -9,6 +9,19 @@ struct SettingsView: View {
 
     var body: some View {
         Form {
+            Section("settings.language.header") {
+                Picker("settings.language.header", selection: Binding(
+                    get: { model.appLanguage },
+                    set: { model.appLanguage = $0 }
+                )) {
+                    Text("settings.language.system").tag(AppLanguage.system)
+                    Text(verbatim: "Español").tag(AppLanguage.es)
+                    Text(verbatim: "English").tag(AppLanguage.en)
+                }
+                Text("settings.language.footer")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
             ForEach(AIProvider.allCases) { provider in
                 ProviderKeySection(provider: provider, model: model)
             }
@@ -68,7 +81,7 @@ private struct ProviderKeySection: View {
                     savedNotice = true
                     keyError = nil
                 } catch {
-                    keyError = String(localized: "settings.key.error")
+                    keyError = L( "settings.key.error")
                 }
             }
             .disabled(keyInput.trimmingCharacters(in: .whitespaces).isEmpty)
@@ -104,9 +117,9 @@ private struct ProviderKeySection: View {
 
     private var providerDetail: String {
         switch provider {
-        case .openai: String(localized: "settings.provider.openai.detail")
-        case .anthropic: String(localized: "settings.provider.claude.detail")
-        case .google: String(localized: "settings.provider.google.detail")
+        case .openai: L( "settings.provider.openai.detail")
+        case .anthropic: L( "settings.provider.claude.detail")
+        case .google: L( "settings.provider.google.detail")
         }
     }
 }

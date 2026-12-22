@@ -26,53 +26,53 @@ enum VerdictCopy {
     static func headline(for verdict: Verdict?) -> String {
         switch verdict {
         case let .provenanceFound(tool):
-            return String(localized: "verdict.provenance.headline \(tool)")
+            return L( "verdict.provenance.headline \(tool)")
         case .strongAISignals:
-            return String(localized: "verdict.strong.headline")
+            return L( "verdict.strong.headline")
         case .someAISignals:
-            return String(localized: "verdict.some.headline")
+            return L( "verdict.some.headline")
         case .noAISignals:
-            return String(localized: "verdict.none.headline")
+            return L( "verdict.none.headline")
         case nil:
-            return String(localized: "verdict.analyzing.headline")
+            return L( "verdict.analyzing.headline")
         }
     }
 
     static func subtitle(for verdict: Verdict?) -> String {
         switch verdict {
         case let .provenanceFound(tool):
-            return String(localized: "verdict.provenance.subtitle \(tool)")
+            return L( "verdict.provenance.subtitle \(tool)")
         case .strongAISignals:
-            return String(localized: "verdict.strong.subtitle")
+            return L( "verdict.strong.subtitle")
         case .someAISignals:
-            return String(localized: "verdict.some.subtitle")
+            return L( "verdict.some.subtitle")
         case .noAISignals:
-            return String(localized: "verdict.none.subtitle")
+            return L( "verdict.none.subtitle")
         case nil:
-            return String(localized: "verdict.analyzing.subtitle")
+            return L( "verdict.analyzing.subtitle")
         }
     }
 
     static func visualSummary(for visual: VisualSignal) -> String {
         if visual.observations.contains(VisualAnalyzer.VisualObservation.unusuallySmooth.rawValue) {
-            return String(localized: "visual.summary.smooth")
+            return L( "visual.summary.smooth")
         }
         if visual.observations.contains(VisualAnalyzer.VisualObservation.veryUniformTexture.rawValue) {
-            return String(localized: "visual.summary.uniform")
+            return L( "visual.summary.uniform")
         }
         if visual.observations.contains(VisualAnalyzer.VisualObservation.naturalTexture.rawValue) {
-            return String(localized: "visual.summary.natural")
+            return L( "visual.summary.natural")
         }
-        return String(localized: "visual.summary.neutral")
+        return L( "visual.summary.neutral")
     }
 
     static func visualDetail(for visual: VisualSignal) -> String {
         var lines: [String] = []
         for raw in visual.observations {
-            lines.append(String(localized: String.LocalizationValue(raw)))
+            lines.append(L( String.LocalizationValue(raw)))
         }
         if lines.isEmpty {
-            lines.append(String(localized: "visual.detail.none"))
+            lines.append(L( "visual.detail.none"))
         }
         return lines.joined(separator: "\n")
     }
@@ -87,7 +87,7 @@ enum ConfidenceCopy {
     }
 
     static func word(_ level: ConfidenceLevel) -> String {
-        String(localized: String.LocalizationValue("confidence.\(level.rawValue)"))
+        L( String.LocalizationValue("confidence.\(level.rawValue)"))
     }
 }
 
@@ -220,8 +220,8 @@ struct ConsentSheetView: View {
                 .font(.headline)
                 .multilineTextAlignment(.center)
             Text(selection.supportsOfficialProvenance
-                 ? String(localized: "consent.body.openai")
-                 : String(localized: "consent.body.vision \(selection.displayName)"))
+                 ? L( "consent.body.openai")
+                 : L( "consent.body.vision \(selection.displayName)"))
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
@@ -248,7 +248,7 @@ enum ReportImageRenderer {
         lines.append(VerdictCopy.headline(for: verdict))
         lines.append(VerdictCopy.subtitle(for: verdict))
         if verdict?.usesConfidenceMeter == true {
-            lines.append("\(String(localized: "report.confidence.label")) \(ConfidenceCopy.word(ConfidenceCopy.level(for: scan?.report)))")
+            lines.append("\(L( "report.confidence.label")) \(ConfidenceCopy.word(ConfidenceCopy.level(for: scan?.report)))")
         }
         if let visual = scan?.report?.visual {
             lines.append(VerdictCopy.visualSummary(for: visual))
@@ -293,7 +293,7 @@ enum ReportImageRenderer {
                 )
                 y += size.height + 16
             }
-            let footnote = String(localized: "report.honesty.footnote")
+            let footnote = L( "report.honesty.footnote")
             (footnote as NSString).draw(
                 in: CGRect(x: 40, y: 1300, width: width - 80, height: 80),
                 withAttributes: [.font: UIFont.systemFont(ofSize: 16), .foregroundColor: UIColor.gray]

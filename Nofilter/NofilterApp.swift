@@ -9,6 +9,7 @@ struct NofilterApp: App {
             ScanHomeView()
                 .environment(model)
                 .tint(Palette.accent)
+                .environment(\.locale, model.appLanguage.locale ?? .current)
         }
     }
 }

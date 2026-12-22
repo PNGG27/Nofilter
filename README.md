@@ -18,7 +18,9 @@ photo file and reports it honestly, in plain words.
 - **External second opinion (optional, your key).** You can paste your own
  Providers key and ask for an official Content Provenance check, including
 - **Gallery, history and sharing.** Every scan is kept on the device with its
-  verdict, and reports can be shared as images. Spanish and English included.
+  verdict, and reports can be shared as images.
+- **Spanish and English**, with an in-app language picker (Automatic follows
+  your iPhone).
 
 ## What it does not promise
 
@@ -39,8 +41,12 @@ on every scan, and contacts `api.openai.com` only.
 
 Location metadata (GPS) in a photo is never read, never displayed, and never
 included in a shared report. The app declares a privacy manifest with no
-tracking, no collected data types, and the one required-reason API it uses
-(file timestamps of its own scan folders).
+tracking, no collected data types, and only two required-reason APIs
+(file timestamps of its own scan folders, and standard local preferences for
+your language choice).
+
+Note, not a bug: the in-app language picker does not govern the iOS camera
+permission dialog — that follows the phone's own per-app language setting.
 
 ## Building and installing on your iPhone (free)
 
