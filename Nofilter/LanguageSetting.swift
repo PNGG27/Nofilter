@@ -29,11 +29,19 @@ enum LanguageSetting {
         AppLanguage(rawValue: UserDefaults.standard.string(forKey: defaultsKey) ?? "") ?? .system
     }
 
-    /// The language the app actually resolved with at launch.
+    /// The language the app actually resolved with at launch, derived from
+    /// the system's real resolution (not the stored preference).
     static func markApplied() -> AppLanguage {
-        let current = stored
-        UserDefaults.standard.set(current.rawValue, forKey: appliedKey)
-        return current
+        let code = Locale.preferredLanguages.first
+            .flatMap { Locale(identifier: $0).language.languageCode?.identifier }
+        let applied: AppLanguage
+        switch code {
+        case "es": applied = .es
+        case "en": applied = .en
+        default: applied = .system
+        }
+        UserDefaults.standard.set(applied.rawValue, forKey: appliedKey)
+        return applied
     }
 
     static let appliedKey = "appLanguageApplied"
