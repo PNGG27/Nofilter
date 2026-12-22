@@ -143,7 +143,9 @@ enum ExternalAIClient {
         let dataURL = "data:image/jpeg;base64,\(imageData.base64EncodedString())"
         let payload: [String: Any] = [
             "model": AIProvider.openai.visionModel,
-            "max_tokens": 200,
+            // Current models reject the older `max_tokens`. Reasoning spends
+            // part of this before the answer.
+            "max_completion_tokens": 2048,
             "messages": [
                 [
                     "role": "user",
@@ -187,7 +189,7 @@ enum ExternalAIClient {
 
         let payload: [String: Any] = [
             "model": AIProvider.anthropic.visionModel,
-            "max_tokens": 200,
+            "max_tokens": 1024,
             "messages": [
                 [
                     "role": "user",
