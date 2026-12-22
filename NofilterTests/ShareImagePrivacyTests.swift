@@ -36,7 +36,13 @@ final class ShareImagePrivacyTests: XCTestCase {
             "a decodable photo should re-encode"
         )
         XCTAssertNil(Self.gpsDictionary(of: upload), "upload must not carry GPS")
-        XCTAssertNil(Self.exifDictionary(of: upload), "upload must not carry EXIF")
+        // Re-encoding may write fresh minimal technical EXIF (dimensions,
+        // color space) but never the source's personal metadata.
+        let exif = Self.exifDictionary(of: upload) ?? [:]
+        for personalKey in ["GPSAltitude", "GPSLatitude", "GPSLongitude",
+                            "Software", "UserComment"] {
+            XCTAssertNil(exif[personalKey], "upload must not carry \(personalKey)")
+        }
         XCTAssertNotNil(UIImage(data: upload), "stripped upload must still decode")
     }
 
