@@ -15,8 +15,13 @@ photo file and reports it honestly, in plain words.
 - **Visual analysis.** A set of calibrated statistics on texture, smoothness
   and compression patterns. This is a first version: it can raise or lower
   suspicion, but it is not a neural detector.
-- **External second opinion (optional, your key).** You can paste your own
- Providers key and ask for an official Content Provenance check, including
+- **External second opinion (optional, your key).** Paste
+  your own API key for OpenAI, Claude, Gemini, Grok, Mistral or OpenRouter, or
+  add any other service compatible with the OpenAI chat format. You can also
+  change the model. OpenAI adds its official Content Provenance check; the
+  others give a vision-model opinion, which is one more signal, not a verdict.
+- **Photos from anywhere on your phone.** Use the camera, your photo library,
+  or attach an image from the Files app (iCloud Drive, Downloads…).
 - **Gallery, history and sharing.** Every scan is kept on the device with its
   verdict, and reports can be shared as images.
 - **Spanish and English**, with an in-app language picker (Automatic follows
@@ -36,14 +41,15 @@ photo file and reports it honestly, in plain words.
 
 Everything runs on your phone. There are no accounts, no analytics and no
 network connections of any kind. The single exception is the optional external
-second opinion, which uses **your own** OpenAI API key, asks for your consent
-on every scan, and contacts `api.openai.com` only.
+second opinion, which uses **your own** API key, asks for your consent on every
+scan, and contacts only the provider named in that consent. Keys are stored in
+the iOS Keychain.
 
 Location metadata (GPS) in a photo is never read, never displayed, and never
 included in a shared report. The app declares a privacy manifest with no
 tracking, no collected data types, and only two required-reason APIs
 (file timestamps of its own scan folders, and standard local preferences for
-your language choice).
+your language, model and custom-address choices).
 
 Note, not a bug: the in-app language picker does not govern the iOS camera
 permission dialog — that follows the phone's own per-app language setting.
@@ -69,7 +75,7 @@ again in Xcode renews it for free.
 ## Trademarks and affiliation
 
 Nofilter is an independent project and is not affiliated with, endorsed by,
-or connected to Apple, Google, or OpenAI. C2PA and Content Credentials relate
+or connected to Apple, Google, OpenAI, or any other provider it can contact. C2PA and Content Credentials relate
 to the [Content Authenticity Initiative](https://contentauthenticity.org);
 SynthID is a Google technology, detected here only when an official external
 check reports it.
@@ -94,8 +100,11 @@ la informa con honestidad, en palabras llanas.
 veredicto citable tipo *“Hecha con …”*); muestra pistas de metadatos de
 herramientas de edición; analiza la textura y los patrones de compresión
 (estadística calibrada, primera versión); y ofrece una segunda opinión
-externa opcional con **tu propia clave de OpenAI**, con consentimiento en cada
-escaneo y contacto únicamente con `api.openai.com`. Galería con historial e
+externa opcional con **tu propia clave** de OpenAI, Claude, Gemini, Grok,
+Mistral, OpenRouter u otro servicio compatible con el formato de chat de
+OpenAI, con consentimiento en cada escaneo y contacto únicamente con el
+proveedor que elijas. Las fotos pueden venir de la cámara, la fototeca o la
+app Archivos. Galería con historial e
 informes compartibles, en español e inglés.
 
 **Qué no promete:** ninguna detección es infalible; “no se han encontrado
@@ -110,5 +119,5 @@ con consentimiento por escaneo.
 tu equipo personal en *Signing & Capabilities* y pulsar Run con el iPhone
 conectado. Con un Apple ID gratuito hay que repetir Run cada ~7 días.
 
-Nofilter no está afiliada a Apple, Google ni OpenAI. Licencia
+Nofilter no está afiliada a Apple, Google, OpenAI ni a ningún otro proveedor. Licencia
 [MIT](LICENSE).

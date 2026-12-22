@@ -150,7 +150,8 @@ Launch
      ├─ big + → Camera (full-screen cover)
      │     ├─ capture → Report (push, new scan, starts in Analyzing state)
      │     └─ library shortcut → PHPicker → Report (same)
-     └─ secondary library button → PHPicker → Report (same)
+     ├─ secondary library button → PHPicker → Report (same)
+     └─ secondary Files button → document picker (images) → Report (same)
 Report
      └─ signals list → external check (consent sheet) → runs → row updates in place
      └─ share (system share sheet) / delete (confirmation alert)
@@ -344,8 +345,12 @@ Three layers, one row each, each stating what it can and cannot prove:
 ### 9.1 Settings (push from gearshape)
 
 Section "Segunda opinión externa":
-- **Proveedor** — picker, v1: OpenAI only, row text: "Verificación oficial
-  de imágenes de OpenAI (SynthID + Content Credentials) y modelo de visión."
+- **Proveedor** — one row per provider (OpenAI, Claude, Gemini, Grok,
+  Mistral, OpenRouter, "Otra API"), each pushing its own page with the
+  fields below. Only OpenAI's page promises official verification.
+- **Modelo** — optional; blank uses the recommended one. Required for
+  "Otra API", which also asks for an https:// address. Changing that
+  address to another host forgets the saved key.
 - **API key** — label "Clave de API", `SecureField` styled `.roundedBorder`,
   `key.fill` leading icon, "Guardar" enabled when non-blank; stored in
   Keychain (credential — same rule as the SIR token). After save: status
