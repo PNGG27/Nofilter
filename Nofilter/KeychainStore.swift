@@ -4,7 +4,7 @@ import Security
 /// Stores the user's external-AI API key in the iOS Keychain. It intentionally
 /// has no UserDefaults fallback — a credential never belongs in preferences.
 enum KeychainStore {
-    private static let service = "com.sinfiltro.app"
+    private static let service = "com.nofilter.app"
     private static let account = "openai-api-key"
 
     static func save(_ key: String) throws {

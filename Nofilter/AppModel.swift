@@ -41,7 +41,7 @@ final class AppModel {
 
     private static func readToolName(fromOriginalData data: Data) -> String? {
         let tempURL = FileManager.default.temporaryDirectory
-            .appendingPathComponent("sinfiltro-import-\(UUID().uuidString).bin")
+            .appendingPathComponent("nofilter-import-\(UUID().uuidString).bin")
         guard (try? data.write(to: tempURL, options: .atomic)) != nil else { return nil }
         defer { try? FileManager.default.removeItem(at: tempURL) }
         guard let json = ContentCredentialsReader.manifestJSON(at: tempURL) else { return nil }

@@ -80,7 +80,7 @@ struct CameraView: View {
                 .accessibilityLabel(Text("home.pickFromLibrary"))
                 Spacer()
                 Button {
-                    NotificationCenter.default.post(name: .sinfiltroShutter, object: nil)
+                    NotificationCenter.default.post(name: .nofilterShutter, object: nil)
                 } label: {
                     ZStack {
                         Circle().stroke(.white, lineWidth: 4).frame(width: 72, height: 72)
@@ -170,7 +170,7 @@ struct CameraView: View {
 }
 
 extension Notification.Name {
-    static let sinfiltroShutter = Notification.Name("sinfiltro.shutter")
+    static let nofilterShutter = Notification.Name("nofilter.shutter")
 }
 
 /// AVCaptureSession preview with a capture action bridged by notification
@@ -226,7 +226,7 @@ private struct CameraPreviewView: UIViewRepresentable {
             previewLayer = preview
             Task.detached { [session] in session.startRunning() }
             token = NotificationCenter.default.addObserver(
-                forName: .sinfiltroShutter, object: nil, queue: .main
+                forName: .nofilterShutter, object: nil, queue: .main
             ) { [weak self] _ in
                 self?.capture()
             }

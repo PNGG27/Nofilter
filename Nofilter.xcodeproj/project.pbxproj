@@ -16,28 +16,28 @@
 			containerPortal = 8238217991C4C82D1BCE751B /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = 2E69B1330A3161295C9DCB01;
-			remoteInfo = SinFiltro;
+			remoteInfo = Nofilter;
 		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		A1B2C3D40000000000000002 /* SinFiltroTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SinFiltroTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		E1D1C645818EB0816572F68E /* SinFiltro.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = SinFiltro.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A1B2C3D40000000000000002 /* NofilterTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = NofilterTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		E1D1C645818EB0816572F68E /* Nofilter.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Nofilter.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		A1B2C3D40000000000000003 /* SinFiltroTests */ = {
+		A1B2C3D40000000000000003 /* NofilterTests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = SinFiltroTests;
+			path = NofilterTests;
 			sourceTree = "<group>";
 		};
-		32FA6C0B59B4A7B42DDCEA33 /* SinFiltro */ = {
+		32FA6C0B59B4A7B42DDCEA33 /* Nofilter */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			explicitFileTypes = {
 			};
 			explicitFolders = (
 			);
-			path = SinFiltro;
+			path = Nofilter;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -57,8 +57,8 @@
 		4B2A5E79F7D5BFD1F7DCE292 = {
 			isa = PBXGroup;
 			children = (
-				32FA6C0B59B4A7B42DDCEA33 /* SinFiltro */,
-				A1B2C3D40000000000000003 /* SinFiltroTests */,
+				32FA6C0B59B4A7B42DDCEA33 /* Nofilter */,
+				A1B2C3D40000000000000003 /* NofilterTests */,
 				A0906AD77C76E090572F0E63 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -66,8 +66,8 @@
 		A0906AD77C76E090572F0E63 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				E1D1C645818EB0816572F68E /* SinFiltro.app */,
-				A1B2C3D40000000000000002 /* SinFiltroTests.xctest */,
+				E1D1C645818EB0816572F68E /* Nofilter.app */,
+				A1B2C3D40000000000000002 /* NofilterTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -75,7 +75,7 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		A1B2C3D40000000000000004 /* SinFiltroTests */ = {
+		A1B2C3D40000000000000004 /* NofilterTests */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = A1B2C3D40000000000000005;
 			buildPhases = (
@@ -84,15 +84,15 @@
 			);
 			buildRules = ();
 			dependencies = (A1B2C3D40000000000000007 /* App dependency */,);
-			fileSystemSynchronizedGroups = (A1B2C3D40000000000000003 /* SinFiltroTests */,);
-			name = SinFiltroTests;
-			productName = SinFiltroTests;
-			productReference = A1B2C3D40000000000000002 /* SinFiltroTests.xctest */;
+			fileSystemSynchronizedGroups = (A1B2C3D40000000000000003 /* NofilterTests */,);
+			name = NofilterTests;
+			productName = NofilterTests;
+			productReference = A1B2C3D40000000000000002 /* NofilterTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
-		2E69B1330A3161295C9DCB01 /* SinFiltro */ = {
+		2E69B1330A3161295C9DCB01 /* Nofilter */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 8C42E519CFA30563C7D495EB /* Build configuration list for PBXNativeTarget "SinFiltro" */;
+			buildConfigurationList = 8C42E519CFA30563C7D495EB /* Build configuration list for PBXNativeTarget "Nofilter" */;
 			buildPhases = (
 				485B7BB5562F3ABD154D4B35 /* Sources */,
 				A1C2PA000000000000000004 /* Frameworks */,
@@ -103,14 +103,14 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				32FA6C0B59B4A7B42DDCEA33 /* SinFiltro */,
+				32FA6C0B59B4A7B42DDCEA33 /* Nofilter */,
 			);
-			name = SinFiltro;
+			name = Nofilter;
 			packageProductDependencies = (
 				A1C2PA000000000000000002 /* C2PA */,
 			);
-			productName = SinFiltro;
-			productReference = E1D1C645818EB0816572F68E /* SinFiltro.app */;
+			productName = Nofilter;
+			productReference = E1D1C645818EB0816572F68E /* Nofilter.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -130,7 +130,7 @@
 					};
 				};
 			};
-			buildConfigurationList = 5075F2191BCB6FFD9AB675B1 /* Build configuration list for PBXProject "SinFiltro" */;
+			buildConfigurationList = 5075F2191BCB6FFD9AB675B1 /* Build configuration list for PBXProject "Nofilter" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -147,8 +147,8 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				2E69B1330A3161295C9DCB01 /* SinFiltro */,
-				A1B2C3D40000000000000004 /* SinFiltroTests */,
+				2E69B1330A3161295C9DCB01 /* Nofilter */,
+				A1B2C3D40000000000000004 /* NofilterTests */,
 			);
 		};
 /* End PBXProject section */
@@ -189,7 +189,7 @@
 /* Begin PBXTargetDependency section */
 		A1B2C3D40000000000000007 /* App dependency */ = {
 			isa = PBXTargetDependency;
-			target = 2E69B1330A3161295C9DCB01 /* SinFiltro */;
+			target = 2E69B1330A3161295C9DCB01 /* Nofilter */;
 			targetProxy = A1B2C3D40000000000000001 /* App proxy */;
 		};
 /* End PBXTargetDependency section */
@@ -218,9 +218,9 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
-				PRODUCT_BUNDLE_IDENTIFIER = com.sinfiltro.app.tests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.nofilter.app.tests;
 				TARGETED_DEVICE_FAMILY = 1;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SinFiltro.app/SinFiltro";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Nofilter.app/Nofilter";
 			};
 			name = Debug;
 		};
@@ -228,9 +228,9 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
-				PRODUCT_BUNDLE_IDENTIFIER = com.sinfiltro.app.tests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.nofilter.app.tests;
 				TARGETED_DEVICE_FAMILY = 1;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SinFiltro.app/SinFiltro";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Nofilter.app/Nofilter";
 			};
 			name = Release;
 		};
@@ -305,9 +305,9 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				INFOPLIST_KEY_CFBundleDisplayName = "SinFiltro";
+				INFOPLIST_KEY_CFBundleDisplayName = "Nofilter";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
-				INFOPLIST_KEY_NSCameraUsageDescription = "SinFiltro uses the camera to photograph what you want to check. Your photos stay on your phone unless you choose to send one.";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Nofilter uses the camera to photograph what you want to check. Your photos stay on your phone unless you choose to send one.";
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -316,8 +316,8 @@
 				);
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.sinfiltro.app;
-				PRODUCT_NAME = SinFiltro;
+				PRODUCT_BUNDLE_IDENTIFIER = com.nofilter.app;
+				PRODUCT_NAME = Nofilter;
 				SDKROOT = iphoneos;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				TARGETED_DEVICE_FAMILY = 1;
@@ -388,9 +388,9 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				INFOPLIST_KEY_CFBundleDisplayName = "SinFiltro";
+				INFOPLIST_KEY_CFBundleDisplayName = "Nofilter";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
-				INFOPLIST_KEY_NSCameraUsageDescription = "SinFiltro uses the camera to photograph what you want to check. Your photos stay on your phone unless you choose to send one.";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Nofilter uses the camera to photograph what you want to check. Your photos stay on your phone unless you choose to send one.";
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -399,8 +399,8 @@
 				);
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.sinfiltro.app;
-				PRODUCT_NAME = SinFiltro;
+				PRODUCT_BUNDLE_IDENTIFIER = com.nofilter.app;
+				PRODUCT_NAME = Nofilter;
 				SDKROOT = iphoneos;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				TARGETED_DEVICE_FAMILY = 1;
@@ -410,7 +410,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		A1B2C3D40000000000000005 /* Build configuration list for PBXNativeTarget "SinFiltroTests" */ = {
+		A1B2C3D40000000000000005 /* Build configuration list for PBXNativeTarget "NofilterTests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				A1B2C3D40000000000000008 /* Debug */,
@@ -419,7 +419,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
 		};
-		5075F2191BCB6FFD9AB675B1 /* Build configuration list for PBXProject "SinFiltro" */ = {
+		5075F2191BCB6FFD9AB675B1 /* Build configuration list for PBXProject "Nofilter" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				19E964B74B00A4CB2EF3C8A9 /* Debug */,
@@ -428,7 +428,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
 		};
-		8C42E519CFA30563C7D495EB /* Build configuration list for PBXNativeTarget "SinFiltro" */ = {
+		8C42E519CFA30563C7D495EB /* Build configuration list for PBXNativeTarget "Nofilter" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				2E90AD925E4ACFB91CB0744B /* Debug */,

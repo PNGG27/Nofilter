@@ -1,6 +1,6 @@
 import Foundation
 import Testing
-@testable import SinFiltro
+@testable import Nofilter
 
 /// Merge-logic contract (design §8.3): provenance wins and is never
 /// downgraded; official external C2PA detection is provenance-grade; a

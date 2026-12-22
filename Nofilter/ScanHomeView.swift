@@ -21,7 +21,7 @@ struct ScanHomeView: View {
             .navigationDestination(for: ScanRecord.self) { scan in
                 ReportView(scanID: scan.id)
             }
-            .navigationTitle("SinFiltro")
+            .navigationTitle("Nofilter")
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     NavigationLink {

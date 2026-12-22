@@ -934,13 +934,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "SinFiltro report"
+            "value": "Nofilter report"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Informe de SinFiltro"
+            "value": "Informe de Nofilter"
           }
         }
       }

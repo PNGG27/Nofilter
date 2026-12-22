@@ -12,7 +12,7 @@ struct ScanStore {
             self.rootURL = rootURL
         } else {
             let base = fileManager.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-            self.rootURL = base.appendingPathComponent("SinFiltro/Scans", isDirectory: true)
+            self.rootURL = base.appendingPathComponent("Nofilter/Scans", isDirectory: true)
         }
         try? fileManager.createDirectory(at: self.rootURL, withIntermediateDirectories: true)
     }

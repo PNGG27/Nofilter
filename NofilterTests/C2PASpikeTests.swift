@@ -1,6 +1,6 @@
 import Foundation
 import Testing
-@testable import SinFiltro
+@testable import Nofilter
 
 /// Spike proof for the C2PA layer: the official CAI Swift SDK (c2pa-swift)
 /// compiles in this project and reads Content Credentials from a real
