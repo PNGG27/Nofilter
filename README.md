@@ -1,6 +1,6 @@
-# SinFiltro
+# Nofilter
 
-SinFiltro is an iPhone app that tells you what a photo says about its own
+Nofilter is an iPhone app that tells you what a photo says about its own
 origin — and nothing more. It reads the evidence that travels *inside* the
 photo file and reports it honestly, in plain words.
 
@@ -8,7 +8,7 @@ photo file and reports it honestly, in plain words.
 
 - **Provenance reading (C2PA Content Credentials).** If the photo carries a
   signed manifest (for example from a camera or tool that signs its output),
-  SinFiltro shows the real origin as a citable verdict, like *“Made with …”*.
+  Nofilter shows the real origin as a citable verdict, like *“Made with …”*.
   Provenance evidence is never downgraded and never shows a confidence meter.
 - **Metadata hints.** Software tags and comments embedded by editing tools are
   surfaced as weak, honest hints.
@@ -37,13 +37,18 @@ network connections of any kind. The single exception is the optional external
 second opinion, which uses **your own** OpenAI API key, asks for your consent
 on every scan, and contacts `api.openai.com` only.
 
+Location metadata (GPS) in a photo is never read, never displayed, and never
+included in a shared report. The app declares a privacy manifest with no
+tracking, no collected data types, and the one required-reason API it uses
+(file timestamps of its own scan folders).
+
 ## Building and installing on your iPhone (free)
 
 1. Install [Xcode](https://apps.apple.com/app/xcode/id497799835) (15 or
    later) on a Mac and sign in with your Apple ID in Xcode → Settings →
    Accounts.
 2. Download this repository (`Code → Download ZIP`, or `git clone`) and open
-   `SinFiltro.xcodeproj`.
+   `Nofilter.xcodeproj`.
 3. Connect your iPhone by cable and select it as the run destination.
 4. In the target’s *Signing & Capabilities*, tick *Automatically manage
    signing* and choose your personal team.
@@ -57,7 +62,7 @@ again in Xcode renews it for free.
 
 ## Trademarks and affiliation
 
-SinFiltro is an independent project and is not affiliated with, endorsed by,
+Nofilter is an independent project and is not affiliated with, endorsed by,
 or connected to Apple, Google, or OpenAI. C2PA and Content Credentials relate
 to the [Content Authenticity Initiative](https://contentauthenticity.org);
 SynthID is a Google technology, detected here only when an official external
@@ -73,9 +78,9 @@ Authenticity Initiative's public sample image.
 
 ---
 
-# SinFiltro (español)
+# Nofilter (español)
 
-SinFiltro es una app de iPhone que te dice lo que una foto cuenta sobre su
+Nofilter es una app de iPhone que te dice lo que una foto cuenta sobre su
 propio origen — y nada más. Lee la evidencia que viaja *dentro* del archivo y
 la informa con honestidad, en palabras llanas.
 
@@ -95,9 +100,9 @@ palabras, no con porcentajes.
 y sin conexiones. La única excepción es la segunda opinión externa, opcional y
 con consentimiento por escaneo.
 
-**Compilar e instalar gratis:** Xcode 15+, abrir `SinFiltro.xcodeproj`, elegir
+**Compilar e instalar gratis:** Xcode 15+, abrir `Nofilter.xcodeproj`, elegir
 tu equipo personal en *Signing & Capabilities* y pulsar Run con el iPhone
 conectado. Con un Apple ID gratuito hay que repetir Run cada ~7 días.
 
-SinFiltro no está afiliada a Apple, Google ni OpenAI. Licencia
+Nofilter no está afiliada a Apple, Google ni OpenAI. Licencia
 [MIT](LICENSE).

@@ -1,0 +1,28 @@
+version: 3
+build:
+  script: |
+    airbuild-xcode install \
+      -project Nofilter.xcodeproj \
+      -scheme Nofilter \
+      DSTROOT="$PWD/.airbuild/artifacts/install"
+  artifact:
+    path: .airbuild/artifacts/install/Applications/Nofilter.app
+release:
+  script: |
+    rm -rf -- .airbuild/artifacts/Nofilter.xcarchive
+    airbuild-xcode archive \
+      -project Nofilter.xcodeproj \
+      -scheme Nofilter \
+      -archivePath .airbuild/artifacts/Nofilter.xcarchive
+  artifact:
+    path: .airbuild/artifacts/Nofilter.xcarchive
+test:
+  app:
+    script: |
+      airbuild-xcode test \
+        -project Nofilter.xcodeproj \
+        -scheme Nofilter \
+        -resultBundlePath .airbuild/artifacts/TestResults.xcresult \
+        $additional_options
+    outputs:
+      - .airbuild/artifacts/TestResults.xcresult
